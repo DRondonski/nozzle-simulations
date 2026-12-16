@@ -1,0 +1,82 @@
+// NOZZLES | Axisymmetric verification P02 | OpenCFD v2412
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+
+application rhoCentralFoam;
+startFrom latestTime;
+startTime 0;
+stopAt endTime;
+endTime 0.01;
+deltaT 1e-8;
+adjustTimeStep yes;
+maxCo 0.3;
+maxDeltaT 2e-6;
+writeControl adjustableRunTime;
+writeInterval 0.0005;
+purgeWrite 0;
+writeFormat ascii;
+writePrecision 10;
+writeCompression off;
+timeFormat general;
+timePrecision 10;
+runTimeModifiable false;
+functions
+{
+    inletMassFlux
+    {
+        type surfaceFieldValue;
+        libs ("libfieldFunctionObjects.so");
+        regionType patch;
+        name inlet;
+        operation sum;
+        fields (phi);
+        writeFields false;
+        executeControl writeTime;
+        writeControl writeTime;
+    }
+    exitMassFlux
+    {
+        type surfaceFieldValue;
+        libs ("libfieldFunctionObjects.so");
+        regionType faceZone;
+        name nozzleExit;
+        operation sum;
+        fields (phi);
+        writeFields false;
+        executeControl writeTime;
+        writeControl writeTime;
+    }
+    downstreamMassFlux
+    {
+        type surfaceFieldValue;
+        libs ("libfieldFunctionObjects.so");
+        regionType patch;
+        name downstream;
+        operation sum;
+        fields (phi);
+        writeFields false;
+        executeControl writeTime;
+        writeControl writeTime;
+    }
+    nozzleStoredMass
+    {
+        type volFieldValue;
+        libs ("libfieldFunctionObjects.so");
+        regionType cellZone;
+        name nozzlePassage;
+        operation volIntegrate;
+        fields (rho);
+        writeFields false;
+        executeControl writeTime;
+        writeControl writeTime;
+    }
+    fieldHealth
+    {
+        type fieldMinMax;
+        libs ("libfieldFunctionObjects.so");
+        fields (p T rho U);
+        mode magnitude;
+        location true;
+        executeControl writeTime;
+        writeControl writeTime;
+    }
+}

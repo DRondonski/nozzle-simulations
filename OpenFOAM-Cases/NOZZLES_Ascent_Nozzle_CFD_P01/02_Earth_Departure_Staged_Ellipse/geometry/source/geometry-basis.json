@@ -1,0 +1,20 @@
+{
+  "native_source": "2026-11-14-Staged-Ellipse-Nozzle/NOZZLES Staged Ellipse Nozzle.FCStd",
+  "native_sha256": "91ee15e387e5b18a658c28ec2e5ad30ad84a107a85672eaf8f8daec158372da6",
+  "step_units": "millimetres",
+  "mesh_units": "metres",
+  "flow_direction": "+Z",
+  "throat_z_m": 0.0,
+  "throat_area_m2": 0.04635218904197846,
+  "inlet_z_m": -0.3,
+  "lip_z_m": 0.95,
+  "inlet_area_m2": 0.09745547746075967,
+  "exit_area_m2": 1.1309733552923256,
+  "exit_to_throat": 24.399567284040664,
+  "plume_half_width_m": 5.0,
+  "downstream_distance_m": 12.0,
+  "upstream_box_plane_z_m": -0.3,
+  "nozzle_outer_surface": "illustrative exterior from the same FreeCAD design",
+  "gas_volume_m3": 1324.9357545131804,
+  "nozzle_solid_volume_m3": 0.06424553847479489
+}

@@ -1,0 +1,251 @@
+#!/usr/bin/env bash
+# NOZZLES | Stage a case and show progress while retaining complete logs.
+set -Eeuo pipefail
+cd "$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+
+usage() {
+    printf '%s\n' 'Usage: ./Allrun --mesh-only|--solve [sea-level|sea-level-70|mid-ascent|upper-ascent]'
+    printf '%s\n' 'Mesh-only checks the grid. Solve checks the grid, initializes fields and runs rhoCentralFoam.'
+    printf '%s\n' 'Each stage streams to the terminal and saves its log in work/<point>.'
+}
+case "${1:-}" in
+    --mesh-only|--solve) mode=$1 ;;
+    ''|--help|-h) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+if [ "$#" -gt 2 ]; then usage >&2; exit 2; fi
+point=${2:-sea-level}
+case "$point" in
+    sea-level|sea-level-70|mid-ascent|upper-ascent) ;;
+    *) usage >&2; exit 2 ;;
+esac
+
+case_name=$(cat .nozzles-case)
+case_dir=$(pwd -P)
+run_dir="$case_dir/work/$point"
+printf '\nNOZZLES | %s | %s | %s\n' "$case_name" "$point" "$mode"
+printf 'Output directory: %s\n' "$run_dir"
+
+case "${WM_PROJECT_VERSION:-}" in
+    2412|v2412) ;;
+    *) printf '%s\n' 'Source the OpenCFD OpenFOAM v2412 environment first.' >&2; exit 1 ;;
+esac
+for utility in checkMesh tee; do
+    command -v "$utility" >/dev/null || { printf 'Missing %s\n' "$utility" >&2; exit 1; }
+done
+if [ "$mode" = --solve ]; then
+    for utility in setFields rhoCentralFoam; do
+        command -v "$utility" >/dev/null || { printf 'Missing %s\n' "$utility" >&2; exit 1; }
+    done
+fi
+for required in constant/polyMesh/boundary constant/polyMesh/cellZones; do
+    if [ ! -s "$required" ]; then
+        printf 'Missing mesh input: %s/%s\n' "$case_dir" "$required" >&2
+        exit 1
+    fi
+done
+if [ -L work ] || [ -L "$run_dir" ]; then
+    printf '%s\n' 'Refusing a work-directory symlink.' >&2
+    exit 1
+fi
+reuse_prepared=false
+if [ -e "$run_dir" ]; then
+    if [ ! -d "$run_dir" ]; then
+        printf 'Run path is not a directory: %s\n' "$run_dir" >&2
+        exit 1
+    fi
+    reuse_prepared=true
+fi
+mkdir -p work
+if [ "$reuse_prepared" = false ]; then mkdir "$run_dir"; fi
+
+validate_prepared_run() {
+    if [ ! -f "$run_dir/.nozzles-work" ] || [ "$(cat "$run_dir/.nozzles-work")" != "$case_name:$point" ]; then
+        printf 'The existing folder does not identify this case and operating point: %s\n' "$run_dir" >&2
+        exit 1
+    fi
+    local folder name
+    for folder in "$run_dir"/*; do
+        name=${folder##*/}
+        if [ -d "$folder" ] && [[ $name =~ ^[0-9]+([.][0-9]+)?([eE][-+]?[0-9]+)?$ ]] && ! [[ $name =~ ^0+([.]0+)?([eE][-+]?[0-9]+)?$ ]]; then
+            printf 'Existing saved flow results: %s\nRename this work folder to keep them before starting a fresh solve.\n' "$folder" >&2
+            exit 1
+        fi
+    done
+    for folder in "$run_dir"/log.rhoCentralFoam* "$run_dir"/postProcessing "$run_dir"/processor[0-9]*; do
+        if [ -e "$folder" ]; then
+            printf 'A previous solve has output in %s\nRename this work folder to keep it before starting a fresh solve.\n' "$folder" >&2
+            exit 1
+        fi
+    done
+    for name in points faces owner neighbour boundary cellZones; do
+        if ! cmp -s "constant/polyMesh/$name" "$run_dir/constant/polyMesh/$name"; then
+            printf 'The prepared mesh differs from the source mesh (%s). Rename %s before preparing a fresh run.\n' "$name" "$run_dir" >&2
+            exit 1
+        fi
+    done
+    if ! cmp -s "operating/$point.inc" "$run_dir/system/operatingPoint"; then
+        printf 'The prepared operating point differs from operating/%s.inc. Rename %s before preparing a fresh run.\n' "$point" "$run_dir" >&2
+        exit 1
+    fi
+    for name in p T U; do
+        if [ ! -s "$run_dir/0/$name" ]; then
+            printf 'Missing prepared initial field: %s/0/%s\n' "$run_dir" "$name" >&2
+            exit 1
+        fi
+    done
+}
+
+started=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+stage='Preparing case'
+state='RUNNING'
+detail='Copying case inputs.'
+last_log=''
+
+write_status() {
+    local temp_status="$run_dir/.RUN_STATUS.tmp"
+    {
+        printf 'NOZZLES\nCase: %s\nOperating point: %s\nMode: %s\n' "$case_name" "$point" "$mode"
+        printf 'Status: %s\nStage: %s\nDetail: %s\nStarted UTC: %s\n' "$state" "$stage" "$detail" "$started"
+        printf 'Updated UTC: %s\nOutput directory: %s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$run_dir"
+        printf 'ParaView case: %s/%s.foam\n' "$run_dir" "$case_name"
+        if [ -n "$last_log" ]; then printf 'Last log: %s\n' "$last_log"; fi
+        local log_name
+        for log_name in log.checkMesh log.setFields log.rhoCentralFoam; do
+            if [ -f "$run_dir/$log_name" ]; then printf 'Stage log: %s\n' "$run_dir/$log_name"; fi
+        done
+    } > "$temp_status"
+    mv "$temp_status" "$run_dir/RUN_STATUS.txt"
+}
+
+finish() {
+    local exit_code=$?
+    trap - EXIT
+    if [ "$exit_code" -ne 0 ]; then
+        if [ "$state" != INTERRUPTED ]; then state='FAILED'; fi
+        if [ "$detail" = 'Command in progress.' ]; then
+            detail="Stage stopped with exit code $exit_code."
+        fi
+    elif [ "$state" = RUNNING ]; then
+        state='FAILED'
+        detail='Launcher ended without completing all requested stages.'
+        exit_code=1
+    fi
+    write_status || printf 'Could not write run status in %s\n' "$run_dir" >&2
+    printf '\nNOZZLES | %s\n%s\n' "$state" "$detail"
+    printf 'Output directory: %s\nStatus report: %s/RUN_STATUS.txt\n' "$run_dir" "$run_dir"
+    if [ -n "$last_log" ]; then printf 'Last stage log: %s\n' "$last_log"; fi
+    printf 'ParaView case: %s/%s.foam\n' "$run_dir" "$case_name"
+    if [ "$state" = COMPLETED ] && [ "$mode" = --solve ]; then
+        printf 'Saved flow times:\n'
+        local folder count=0
+        for folder in "$run_dir"/[0-9]*; do
+            if [ -d "$folder" ] && [[ ${folder##*/} =~ ^[0-9]+([.][0-9]+)?([eE][-+]?[0-9]+)?$ ]] && [ "${folder##*/}" != 0 ]; then
+                printf '  %s\n' "$folder"
+                count=$((count + 1))
+            fi
+        done
+        if [ "$count" -eq 0 ]; then
+            printf '%s\n' '  No positive saved times found. Inspect the solver log and write settings.'
+        fi
+        if [ -d "$run_dir/postProcessing" ]; then
+            printf 'Post-processing: %s/postProcessing\n' "$run_dir"
+        fi
+        printf 'To create the thrust CSV, run from the case directory:\n'
+        printf '  pvpython --no-mpi ../report_thrust.py work/%s > work/%s/thrust.csv\n' "$point" "$point"
+    fi
+    rmdir "$run_dir/.allrun-lock" || printf 'Could not remove launcher lock in %s\n' "$run_dir" >&2
+    exit "$exit_code"
+}
+if ! mkdir "$run_dir/.allrun-lock"; then
+    printf 'A launcher lock already exists in %s. Check for an active Allrun before removing a stale lock.\n' "$run_dir" >&2
+    exit 1
+fi
+if [ "$reuse_prepared" = true ]; then
+    # Validation precedes status/log changes. A refused reuse leaves old feedback intact.
+    trap 'rmdir "$run_dir/.allrun-lock"' EXIT
+    validate_prepared_run
+fi
+trap finish EXIT
+trap 'state=INTERRUPTED; detail="Interrupted by operator."; exit 130' INT
+trap 'state=INTERRUPTED; detail="Terminated."; exit 143' TERM
+
+run_stage() {
+    stage=$1
+    local log_name=$2
+    shift 2
+    last_log="$run_dir/$log_name"
+    detail='Command in progress.'
+    write_status
+    printf '\n=== %s ===\nLog: %s\n' "$stage" "$last_log"
+    if "$@" 2>&1 | tee "$last_log"; then
+        detail='Stage completed.'
+        write_status
+    else
+        local exit_code=$?
+        detail="Stage failed with exit code $exit_code. Inspect $last_log."
+        exit "$exit_code"
+    fi
+}
+
+if [ "$reuse_prepared" = true ]; then
+    previous_dir=''
+    for old_log in "$run_dir"/log.checkMesh* "$run_dir"/log.setFields* "$run_dir"/RUN_STATUS.txt; do
+        if [ -f "$old_log" ]; then
+            if [ -z "$previous_dir" ]; then
+                mkdir -p "$run_dir/previous-checks"
+                previous_dir=$(mktemp -d "$run_dir/previous-checks/check.XXXXXX")
+            fi
+            mv "$old_log" "$previous_dir/"
+        fi
+    done
+    if [ -n "$previous_dir" ]; then printf 'Earlier check logs: %s\n' "$previous_dir"; fi
+    printf 'Reusing prepared inputs: %s\n' "$run_dir"
+    detail='Using the existing prepared inputs.'
+fi
+write_status
+if [ "$reuse_prepared" = false ]; then
+    printf '%s\n' "$case_name:$point" > "$run_dir/.nozzles-work"
+    cp -R 0 constant system "$run_dir/"
+    cp "$case_name.foam" "$run_dir/"
+    cp "operating/$point.inc" "$run_dir/system/operatingPoint"
+    for target in 0/p 0/T constant/thermophysicalProperties; do
+        field=${target##*/}
+        awk 'FNR == NR && /^[[:alpha:]]/ {
+             val = $2
+             sub(/;$/, "", val)
+             settings[$1] = val
+             next
+         }
+         FNR == NR { next }
+         {
+             line = $0
+             while (match(line, /[$][[:alnum:]_]+/)) {
+                 name = substr(line, RSTART+1, RLENGTH-1)
+                 if (!(name in settings)) exit 2
+                 line = substr(line, 1, RSTART-1) settings[name] substr(line, RSTART+RLENGTH)
+             }
+             print line
+         }' "operating/$point.inc" "operating/$field.template" > "$run_dir/$target"
+    done
+fi
+
+cd "$run_dir"
+run_stage 'Mesh check' log.checkMesh checkMesh -allGeometry -allTopology
+if ! grep -q '^Mesh OK\.' log.checkMesh; then
+    detail="Mesh check did not report Mesh OK. Inspect $last_log."
+    exit 1
+fi
+if [ "$mode" = --mesh-only ]; then
+    state='COMPLETED'
+    detail='Mesh check passed. No flow solution was requested.'
+    exit 0
+fi
+run_stage 'Field initialization' log.setFields setFields
+run_stage 'Flow solution' log.rhoCentralFoam rhoCentralFoam
+if ! grep -q '^End[[:space:]]*$' log.rhoCentralFoam; then
+    detail="Solver returned without its normal End marker. Inspect $last_log."
+    exit 1
+fi
+state='COMPLETED'
+detail='Mesh check, field initialization and solver finished. Review convergence and saved fields before using performance results.'

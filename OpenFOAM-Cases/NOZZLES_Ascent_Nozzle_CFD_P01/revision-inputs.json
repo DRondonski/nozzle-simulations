@@ -1,0 +1,19 @@
+{
+  "organization": "NOZZLES",
+  "status": "CEA-derived screening inputs; provisional engine and trajectory assumptions",
+  "confirmed_propellants": {
+    "oxidizer": "LOX",
+    "fuel": "RP-1"
+  },
+  "assumed_O_F_mass": 2.72,
+  "pressure_basis": "absolute stagnation pressure at the CFD inlet upstream of throat",
+  "CEA_data": "cea-lox-rp1.json",
+  "wall": "adiabatic no-slip for first pass",
+  "geometry_scope": "one stationary nozzle, quiescent ambient, existing geometries",
+  "confirm_when_available": [
+    "actual nozzle-inlet total pressure/temperature and flow",
+    "flight ambient conditions, velocity and throttle history",
+    "wall temperature/cooling/film inputs and roughness",
+    "geometry scale and ground/base/cluster scope"
+  ]
+}

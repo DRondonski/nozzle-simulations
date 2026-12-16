@@ -1,0 +1,308 @@
+{
+  "phase": "Earth Landing",
+  "source": "analytical",
+  "start": [
+    3.70915419,
+    0.55951689,
+    11.51825449
+  ],
+  "start_score": 0.9844423409755184,
+  "cycles": [
+    {
+      "cycle": 1,
+      "accepted": false,
+      "design": [
+        3.70915419,
+        0.55951689,
+        11.51825449
+      ],
+      "score": 0.9844423409755184,
+      "analytical_metrics": {
+        "score": 0.9844423409755184,
+        "mean_cf": 1.499682163621413,
+        "min_cf": 1.4456109380960798,
+        "compactness": 0.35454225028249364,
+        "max_wall_angle_deg": 30.20493213605963,
+        "min_exit_to_ambient": 1.2079622019756273,
+        "feasible": true
+      },
+      "metrics": {
+        "train_rows": 1117,
+        "validation_rows": 115,
+        "test_rows": 116,
+        "test_rmse": [
+          0.0004862842108866171,
+          0.0007225260698161593
+        ],
+        "test_mae": [
+          0.0003205519099213436,
+          0.00044047731447123875
+        ],
+        "test_interval_coverage": [
+          0.9224137931034483,
+          0.9310344827586207
+        ],
+        "member_training": [
+          {
+            "epochs_run": 100,
+            "best_epoch": 99,
+            "validation_scaled_mse": 0.0002735637975717194
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 87,
+            "validation_scaled_mse": 0.00026769280891208183
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 95,
+            "validation_scaled_mse": 0.0002282846476532616
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 97,
+            "validation_scaled_mse": 0.0002454604482441596
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 98,
+            "validation_scaled_mse": 0.00042255306359944737
+          }
+        ]
+      },
+      "cad": {
+        "exit_diameter_mm": 385.1832909148578,
+        "throat_diameter_mm": 200.0,
+        "bell_length_mm": 193.34482420446304,
+        "volume_mm3": 1491648.5779372342,
+        "topology": "one valid closed solid; fully constrained native sketch",
+        "sha256": "35b9a2e78302ac780105b32ea665ec19740c0ab0e2368c6f307c50291d0d12a2",
+        "display": "Verified native GUI state and visible Part Revolution"
+      },
+      "new_evaluations": 13
+    },
+    {
+      "cycle": 2,
+      "accepted": false,
+      "design": [
+        3.70915419,
+        0.55951689,
+        11.51825449
+      ],
+      "score": 0.9844423409755184,
+      "analytical_metrics": {
+        "score": 0.9844423409755184,
+        "mean_cf": 1.499682163621413,
+        "min_cf": 1.4456109380960798,
+        "compactness": 0.35454225028249364,
+        "max_wall_angle_deg": 30.20493213605963,
+        "min_exit_to_ambient": 1.2079622019756273,
+        "feasible": true
+      },
+      "metrics": {
+        "train_rows": 1130,
+        "validation_rows": 115,
+        "test_rows": 116,
+        "test_rmse": [
+          0.0005110301220079217,
+          0.000736975500787801
+        ],
+        "test_mae": [
+          0.0003544547753212059,
+          0.00042995454951088566
+        ],
+        "test_interval_coverage": [
+          0.9051724137931034,
+          0.853448275862069
+        ],
+        "member_training": [
+          {
+            "epochs_run": 100,
+            "best_epoch": 93,
+            "validation_scaled_mse": 0.00018587941562247872
+          },
+          {
+            "epochs_run": 96,
+            "best_epoch": 76,
+            "validation_scaled_mse": 0.0002897432351377943
+          },
+          {
+            "epochs_run": 90,
+            "best_epoch": 70,
+            "validation_scaled_mse": 0.00026828498553304963
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 89,
+            "validation_scaled_mse": 0.0002523883745396654
+          },
+          {
+            "epochs_run": 99,
+            "best_epoch": 79,
+            "validation_scaled_mse": 0.0002769292952669708
+          }
+        ]
+      },
+      "cad": {
+        "exit_diameter_mm": 385.1832909148578,
+        "throat_diameter_mm": 200.0,
+        "bell_length_mm": 193.34482420446304,
+        "volume_mm3": 1491648.5779372342,
+        "topology": "one valid closed solid; fully constrained native sketch",
+        "sha256": "3ee338bbf9f88afde012e11bc66f569c77b7656bb4309115398ea04c91e0bb97",
+        "display": "Verified native GUI state and visible Part Revolution"
+      },
+      "new_evaluations": 4
+    },
+    {
+      "cycle": 3,
+      "accepted": false,
+      "design": [
+        3.70915419,
+        0.55951689,
+        11.51825449
+      ],
+      "score": 0.9844423409755184,
+      "analytical_metrics": {
+        "score": 0.9844423409755184,
+        "mean_cf": 1.499682163621413,
+        "min_cf": 1.4456109380960798,
+        "compactness": 0.35454225028249364,
+        "max_wall_angle_deg": 30.20493213605963,
+        "min_exit_to_ambient": 1.2079622019756273,
+        "feasible": true
+      },
+      "metrics": {
+        "train_rows": 1134,
+        "validation_rows": 115,
+        "test_rows": 116,
+        "test_rmse": [
+          0.0005143986322348481,
+          0.0007888329963065858
+        ],
+        "test_mae": [
+          0.00036770465751838203,
+          0.0005258908494055537
+        ],
+        "test_interval_coverage": [
+          0.9224137931034483,
+          0.9137931034482759
+        ],
+        "member_training": [
+          {
+            "epochs_run": 100,
+            "best_epoch": 91,
+            "validation_scaled_mse": 0.00024679816104504503
+          },
+          {
+            "epochs_run": 93,
+            "best_epoch": 73,
+            "validation_scaled_mse": 0.0003069997563545282
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 97,
+            "validation_scaled_mse": 0.0002669792555561997
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 89,
+            "validation_scaled_mse": 0.000303166853393705
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 91,
+            "validation_scaled_mse": 0.00020774061639840087
+          }
+        ]
+      },
+      "cad": {
+        "exit_diameter_mm": 385.1832909148578,
+        "throat_diameter_mm": 200.0,
+        "bell_length_mm": 193.34482420446304,
+        "volume_mm3": 1491648.5779372342,
+        "topology": "one valid closed solid; fully constrained native sketch",
+        "sha256": "6ca2b0d2ce5c6457584f00c3c4a07f5aad737518abc65d348f601fcb44c92cf3",
+        "display": "Verified native GUI state and visible Part Revolution"
+      },
+      "new_evaluations": 4
+    },
+    {
+      "cycle": 4,
+      "accepted": false,
+      "design": [
+        3.70915419,
+        0.55951689,
+        11.51825449
+      ],
+      "score": 0.9844423409755184,
+      "analytical_metrics": {
+        "score": 0.9844423409755184,
+        "mean_cf": 1.499682163621413,
+        "min_cf": 1.4456109380960798,
+        "compactness": 0.35454225028249364,
+        "max_wall_angle_deg": 30.20493213605963,
+        "min_exit_to_ambient": 1.2079622019756273,
+        "feasible": true
+      },
+      "metrics": {
+        "train_rows": 1138,
+        "validation_rows": 115,
+        "test_rows": 116,
+        "test_rmse": [
+          0.00047413105910400774,
+          0.0006748107647036799
+        ],
+        "test_mae": [
+          0.00030120015673485643,
+          0.0004584978432389942
+        ],
+        "test_interval_coverage": [
+          0.8879310344827587,
+          0.9051724137931034
+        ],
+        "member_training": [
+          {
+            "epochs_run": 100,
+            "best_epoch": 97,
+            "validation_scaled_mse": 0.0002657126112226487
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 87,
+            "validation_scaled_mse": 0.0003583253039699342
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 80,
+            "validation_scaled_mse": 0.0002697324786696196
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 90,
+            "validation_scaled_mse": 0.0002605886202116955
+          },
+          {
+            "epochs_run": 100,
+            "best_epoch": 85,
+            "validation_scaled_mse": 0.00028155574450571853
+          }
+        ]
+      },
+      "cad": {
+        "exit_diameter_mm": 385.1832909148578,
+        "throat_diameter_mm": 200.0,
+        "bell_length_mm": 193.34482420446304,
+        "volume_mm3": 1491648.5779372342,
+        "topology": "one valid closed solid; fully constrained native sketch",
+        "sha256": "52bbf2c30442c94eac9992ea37bef69f467e361f350f3c9e7814612f9243ae00",
+        "display": "Verified native GUI state and visible Part Revolution"
+      },
+      "new_evaluations": 47
+    }
+  ],
+  "random_control": {
+    "evaluations": 68,
+    "best_score": 0.9844423409755184
+  }
+}

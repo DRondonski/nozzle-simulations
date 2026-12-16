@@ -1,0 +1,9 @@
+{
+  "exit_diameter_mm": 911.6320700704863,
+  "throat_diameter_mm": 170.0,
+  "bell_length_mm": 774.9863984871503,
+  "volume_mm3": 6481561.155208675,
+  "topology": "one valid closed solid; fully constrained native sketch",
+  "sha256": "638828dd4c3eaf151d05dac3984da062bb0150473a4b3d5218feaf224d537008",
+  "display": "Verified native GUI state and visible Part Revolution"
+}

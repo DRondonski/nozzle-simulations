@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# NOZZLES | Read saved checkpoints only; never starts OpenFOAM.
+set -euo pipefail
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+if [[ $# -ne 1 ]]; then printf '%s\n' 'Usage: ./Allgraphs CASE'; exit 2; fi
+name=$1
+[[ $name =~ ^(nasa|bell)-(coarse|medium|fine)(-angle2p5|-co015|-second)?$ ]] || exit 2
+case_dir=$root/cases/$name
+[[ -f "$case_dir/.nozzles-axisymmetric-case" ]] || exit 2
+if [[ -f "$case_dir/.operator.lock" ]]; then
+    printf '%s\n' 'The case is running. Wait for completion before generating this report.' >&2; exit 2
+fi
+if [[ -n ${PV_PYTHON:-} ]]; then interpreter=$PV_PYTHON
+elif command -v pvpython >/dev/null 2>&1; then interpreter=$(command -v pvpython)
+elif [[ -x /Applications/ParaView-6.0.0.app/Contents/bin/pvpython ]]; then interpreter=/Applications/ParaView-6.0.0.app/Contents/bin/pvpython
+else printf '%s\n' 'Set PV_PYTHON to ParaView pvpython with NumPy and matplotlib.' >&2; exit 2
+fi
+exec "$interpreter" --no-mpi "$root/scripts/report.py" "$case_dir"

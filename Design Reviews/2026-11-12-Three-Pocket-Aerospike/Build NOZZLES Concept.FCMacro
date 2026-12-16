@@ -1,0 +1,213 @@
+"""NOZZLES | Editable three-pocket truncated annular plug concept."""
+import os
+from math import cos, pi, sin
+from pathlib import Path
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+import Sketcher
+
+OUTPUT = Path(os.environ.get("NOZZLES_PLUG_OUTPUT", str(Path(__file__).parent)))
+OUTPUT.mkdir(parents=True, exist_ok=True)
+
+INPUTS = (
+    ("B4", "RootRadius", "Plug radius at throat plane", "32 mm"),
+    ("B5", "ThroatArea", "Projected annular throat area", "46352 mm^2 / 100"),
+    ("B6", "PlugLength", "Plug truncation station", "48 mm"),
+    ("B7", "BaseRadius", "Plug radius at truncation", "10 mm"),
+    ("B8", "InletLength", "Annular test inlet length", "12 mm"),
+    ("B9", "InletGap", "Additional upstream radial gap", "4 mm"),
+    ("B10", "ShellThickness", "Illustrative test cowl thickness", "3 mm"),
+    ("B11", "PitchFraction", "Pocket centers / base radius", "0.52"),
+    ("B12", "PocketFraction", "Pocket radius / base radius", "0.27"),
+    ("B13", "PocketDepth", "Blind pocket depth", "2 mm"),
+    ("B14", "PatternAngle", "Pocket pattern clocking", "15 deg"),
+)
+DERIVED = (
+    ("B17", "ThroatOuter", "Cowl inner radius at throat", "=sqrt(RootRadius^2 + ThroatArea / pi)"),
+    ("B18", "RootLead", "First plug spline control station", "=0.22 * PlugLength"),
+    ("B19", "BaseLead", "Second plug spline control station", "=0.69 * PlugLength"),
+    ("B20", "RootControl", "First plug control radius", "=BaseRadius + 0.70 * (RootRadius - BaseRadius)"),
+    ("B21", "BaseControl", "Second plug control radius", "=BaseRadius + 0.18 * (RootRadius - BaseRadius)"),
+    ("B22", "Upstream", "Inlet start station", "=-InletLength"),
+    ("B23", "PocketPitch", "Pocket center radius", "=PitchFraction * BaseRadius"),
+    ("B24", "PocketRadius", "Individual pocket radius", "=PocketFraction * BaseRadius"),
+    ("B25", "ToolStart", "Pocket tool axial start", "=PlugLength - PocketDepth"),
+    ("B26", "ToolDepth", "Pocket tool axial extent", "=PocketDepth + 0.5 mm"),
+)
+
+
+def cell_expression(formula):
+    return " + ".join(f"Inputs.{term}" for term in formula.split(" + "))
+
+
+def constrain_point(sketch, index, point, coords, values):
+    for axis, expression in enumerate(coords):
+        if expression is None:
+            sketch.addConstraint(Sketcher.Constraint("PointOnObject", index, point, -2 if axis == 0 else -1))
+        else:
+            value = sum(values[key] for key in expression.split(" + "))
+            kind = "DistanceX" if axis == 0 else "DistanceY"
+            constraint = sketch.addConstraint(Sketcher.Constraint(kind, index, point, value))
+            sketch.setExpression(f"Constraints[{constraint}]", cell_expression(expression))
+
+
+def vector(coords, values):
+    return App.Vector(*(sum(values[key] for key in entry.split(" + ")) if entry else 0
+                        for entry in coords), 0)
+
+
+def line(sketch, a, b, values):
+    i = sketch.addGeometry(Part.LineSegment(vector(a, values), vector(b, values)), False)
+    constrain_point(sketch, i, 1, a, values)
+    constrain_point(sketch, i, 2, b, values)
+
+
+def spline(sketch, coords, values):
+    curve = Part.BSplineCurve()
+    curve.buildFromPolesMultsKnots([vector(pair, values) for pair in coords],
+                                  [4, 4], [0., 1.], False, 3)
+    i = sketch.addGeometry(curve, False)
+    first = sketch.GeometryCount
+    sketch.exposeInternalGeometry(i)
+    for offset, pair in enumerate(coords):
+        constrain_point(sketch, first + offset, 3, pair, values)
+
+
+def revolution(doc, group, sketch, name, label):
+    result = doc.addObject("Part::Revolution", name)
+    group.addObject(result)
+    result.Label = label
+    result.Source = sketch
+    result.Axis = App.Vector(1, 0, 0)
+    result.Angle = 360
+    result.Solid = True
+    return result
+
+
+def valid_solid(obj):
+    shape = obj.Shape
+    return not shape.isNull() and shape.isValid() and len(shape.Solids) == 1
+
+
+def build():
+    doc = App.newDocument("NOZZLESPlug")
+    doc.Label = "NOZZLES | Three-pocket aerospike concept"
+    doc.Company = "NOZZLES"
+    doc.Comment = "Nominal 1:10 geometric demonstrator. Read the concept study for assumptions."
+    brand = doc.addObject("App::FeaturePython", "NOZZLES")
+    brand.Label = "NOZZLES | Concept study"
+    sheet = doc.addObject("Spreadsheet::Sheet", "Inputs")
+    sheet.Label = "Design Inputs | nominal 1 to 10 geometry"
+    sheet.set("A1", "NOZZLES | THREE-POCKET AEROSPIKE")
+    sheet.set("A2", "Millimeters • geometrically scaled concept")
+    sheet.set("A16", "DERIVED GEOMETRY")
+    sheet.setColumnWidth("A", 315)
+    sheet.setColumnWidth("B", 125)
+    for row in (1, 2, 16):
+        sheet.mergeCells(f"A{row}:B{row}")
+    sheet.setBackground("A1:B1", (0.05, .19, .26))
+    sheet.setForeground("A1:B1", (1., 1., 1.))
+    sheet.setStyle("A1:B1", "bold", "add")
+    sheet.setBackground("B4:B14", (.72, .87, .94))
+    for cell, alias, label, value in (*INPUTS, *DERIVED):
+        sheet.set("A" + cell[1:], label)
+        sheet.set(cell, "=463.52 mm^2" if alias == "ThroatArea" else value)
+        sheet.setAlias(cell, alias)
+    doc.recompute()
+    values = {}
+    for _, name, _, _ in (*INPUTS, *DERIVED):
+        v = getattr(sheet, name)
+        values[name] = float(getattr(v, "Value", v))
+
+    group = doc.addObject("App::Part", "Aerospike")
+    group.Label = "NOZZLES | Annular aerospike"
+    cowl_sketch = doc.addObject("Sketcher::SketchObject", "CowlProfile")
+    cowl_sketch.Label = "Cowl meridian | annular throat"
+    group.addObject(cowl_sketch)
+    cowl_points = (("Upstream", "ThroatOuter + InletGap"), (None, "ThroatOuter"),
+                   (None, "ThroatOuter + ShellThickness"),
+                   ("Upstream", "ThroatOuter + InletGap + ShellThickness"))
+    for index, point in enumerate(cowl_points):
+        line(cowl_sketch, point, cowl_points[(index+1) % len(cowl_points)], values)
+    cowl = revolution(doc, group, cowl_sketch, "Cowl", "Annular cowl | Part Revolution")
+
+    plug_sketch = doc.addObject("Sketcher::SketchObject", "PlugProfile")
+    plug_sketch.Label = "Plug meridian | common external expansion surface"
+    group.addObject(plug_sketch)
+    # Keep the curved external surface and throat identical for both bases.
+    a, b, c = ("Upstream", None), ("Upstream", "RootRadius"), (None, "RootRadius")
+    d, e = ("PlugLength", "BaseRadius"), ("PlugLength", None)
+    line(plug_sketch, a, b, values)
+    line(plug_sketch, b, c, values)
+    spline(plug_sketch, (c, ("RootLead", "RootControl"), ("BaseLead", "BaseControl"), d), values)
+    line(plug_sketch, d, e, values)
+    line(plug_sketch, e, a, values)
+    flat = revolution(doc, group, plug_sketch, "FlatPlug", "Control | flat truncation base")
+    tools = []
+    for i in range(3):
+        clock = values["PatternAngle"] * pi/180 + i*2*pi/3
+        cyl = doc.addObject("Part::Cylinder", f"PocketTool{i+1}")
+        cyl.Label = f"Pocket {i+1} | axial blind recess"
+        group.addObject(cyl)
+        cyl.Radius, cyl.Height = values["PocketRadius"], values["ToolDepth"]
+        position = App.Vector(values["ToolStart"], values["PocketPitch"]*cos(clock),
+                              values["PocketPitch"]*sin(clock))
+        cyl.Placement = App.Placement(position, App.Rotation(App.Vector(0, 1, 0), 90))
+        cyl.setExpression("Radius", "Inputs.PocketRadius")
+        cyl.setExpression("Height", "Inputs.ToolDepth")
+        cyl.setExpression("Placement.Base.x", "Inputs.ToolStart")
+        cyl.setExpression("Placement.Base.y", f"Inputs.PocketPitch * cos(Inputs.PatternAngle + {120*i} deg)")
+        cyl.setExpression("Placement.Base.z", f"Inputs.PocketPitch * sin(Inputs.PatternAngle + {120*i} deg)")
+        tools.append(cyl)
+    cutter = doc.addObject("Part::Compound", "PocketTools")
+    group.addObject(cutter)
+    cutter.Links = tools
+    challenger = doc.addObject("Part::Cut", "ThreePocketPlug")
+    group.addObject(challenger)
+    challenger.Label = "Challenger | three blind base pockets"
+    challenger.Base, challenger.Tool = flat, cutter
+    doc.recompute()
+    assert cowl_sketch.FullyConstrained and plug_sketch.FullyConstrained
+    assert all(valid_solid(obj) for obj in (cowl, flat, challenger))
+    assert cowl.Shape.common(challenger.Shape).Volume < 1e-7
+    removed = flat.Shape.Volume - challenger.Shape.Volume
+    assert abs(removed - 3*pi*values["PocketRadius"]**2*values["PocketDepth"]) < 1e-5
+    assert abs(pi*(values["ThroatOuter"]**2-values["RootRadius"]**2)-values["ThroatArea"]) < 1e-6
+    for obj in (cowl_sketch, plug_sketch, flat, cutter, *tools):
+        obj.Visibility = False
+    cowl.Visibility = challenger.Visibility = group.Visibility = True
+    for obj in (cowl, challenger, flat):
+        obj.ViewObject.DisplayMode = "Flat Lines"
+        obj.ViewObject.LineColor = (0.10, .19, .25)
+        obj.ViewObject.Deviation = .09
+    cowl.ViewObject.ShapeColor = (.32, .44, .54)
+    challenger.ViewObject.ShapeColor = (.78, .58, .32)
+    flat.ViewObject.ShapeColor = (.78, .58, .32)
+
+    view = Gui.activeDocument().activeView()
+    view.viewAxonometric()
+    view.fitAll()
+    target = OUTPUT / "NOZZLES Three-Pocket Aerospike.FCStd"
+    if target.exists():
+        raise FileExistsError(f"Move the existing {target.name} before rebuilding it")
+    doc.saveAs(str(target))
+    App.closeDocument(doc.Name)
+    doc = App.openDocument(str(target))
+    assert all(obj.Visibility and valid_solid(obj) for obj in (doc.Cowl, doc.ThreePocketPlug))
+    assert not doc.FlatPlug.Visibility
+    view = Gui.activeDocument().activeView()
+    view.saveImage(str(OUTPUT / "iso.png"), 1200, 800, "Current")
+    view.setCameraOrientation(App.Rotation(App.Vector(0, 1, 0), 90).Q)
+    view.fitAll()
+    view.saveImage(str(OUTPUT / "aft.png"), 1000, 1000, "Current")
+    doc.Inputs.set("B13", "3 mm")
+    doc.recompute()
+    assert valid_solid(doc.ThreePocketPlug)
+    assert abs(doc.FlatPlug.Shape.Volume - doc.ThreePocketPlug.Shape.Volume - removed*1.5) < 1e-5
+    App.closeDocument(doc.Name)
+    print("NOZZLES concept saved and reopened with valid, visible solids; pocket depth edit verified.", flush=True)
+
+
+build()

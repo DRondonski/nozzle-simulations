@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -P -- "$(dirname -- "$0")"
+usage() { printf '%s\n' 'Usage: ./Allrun --mesh-only | --solve' 'Runs on synthetic inputs in a new work/ copy. OpenCFD v2412 required.'; }
+[[ $# == 1 ]] || { usage; exit 2; }
+case "$1" in
+    --help|-h) usage; exit 0 ;;
+    --mesh-only|--solve) ;;
+    *) usage; exit 2 ;;
+esac
+[[ -f .nozzles-case ]] || { echo 'Not a NOZZLES template.' >&2; exit 1; }
+[[ "${WM_PROJECT_VERSION:-}" == v2412 || "${WM_PROJECT_VERSION:-}" == 2412 ]] || {
+    echo 'Source the OpenCFD v2412 etc/bashrc first.' >&2; exit 1;
+}
+for tool in blockMesh checkMesh; do command -v "$tool" >/dev/null; done
+solver=$(awk '$1=="application" {gsub(/;/,"",$2); print $2}' system/controlDict)
+case "$solver" in rhoCentralFoam|simpleFoam) ;; *) echo 'Unknown solver.' >&2; exit 1;; esac
+if [[ "$1" == --solve ]]; then command -v "$solver" >/dev/null; fi
+mkdir -- work || { echo 'work/ exists. Keep or move it, or run ./Allclean --yes.' >&2; exit 1; }
+printf '%s\n' NOZZLES_P00_GENERATED_WORK > work/.nozzles-work
+cp -R 0 constant system ./*.foam work/
+cd work
+blockMesh 2>&1 | tee log.blockMesh
+checkMesh -allTopology -allGeometry 2>&1 | tee log.checkMesh
+if ! grep -Fq 'Mesh OK.' log.checkMesh || grep -Eq 'Failed [1-9][0-9]* mesh checks' log.checkMesh; then
+    echo 'Mesh gate failed; see work/log.checkMesh.' >&2
+    exit 1
+fi
+if [[ "$1" == --solve ]]; then
+    "$solver" 2>&1 | tee "log.$solver"
+fi

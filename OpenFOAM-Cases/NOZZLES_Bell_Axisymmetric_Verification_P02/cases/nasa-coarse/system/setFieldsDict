@@ -1,0 +1,13 @@
+// NOZZLES | Axisymmetric verification P02 | OpenCFD v2412
+FoamFile { version 2.0; format ascii; class dictionary; object setFieldsDict; }
+
+defaultFieldValues
+(
+    volScalarFieldValue p 1103.1611669069
+    volScalarFieldValue T 55.555555555556
+    volVectorFieldValue U (0 0 0)
+);
+regions
+(
+
+);

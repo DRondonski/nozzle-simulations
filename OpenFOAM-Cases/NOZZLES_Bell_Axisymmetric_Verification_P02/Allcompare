@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# NOZZLES | Compare saved report metrics only; no OpenFOAM is launched.
+set -euo pipefail
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+exec python3 "$root/scripts/compare.py"

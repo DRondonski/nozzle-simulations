@@ -1,0 +1,23 @@
+#!/bin/sh
+# NOZZLES | Remove one selected generated operating-point work folder.
+set -eu
+cd "$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+usage() { printf '%s\n' 'Usage: ./Allclean --yes sea-level|sea-level-70|mid-ascent|upper-ascent'; }
+if [ "$#" -eq 0 ] || [ "${1:-}" = --help ]; then usage; exit 0; fi
+if [ "$#" -ne 2 ] || [ "$1" != --yes ]; then usage >&2; exit 2; fi
+point=$2
+case "$point" in
+    sea-level|sea-level-70|mid-ascent|upper-ascent) ;;
+    *) usage >&2; exit 2 ;;
+esac
+run="work/$point"
+if [ -L work ] || [ -L "$run" ]; then
+    printf '%s\n' 'Refusing to follow a work-directory symlink.' >&2
+    exit 1
+fi
+if [ ! -d "$run" ]; then printf 'No generated folder at %s\n' "$run"; exit 0; fi
+test -f .nozzles-case
+test -f "$run/.nozzles-work"
+test "$(cat "$run/.nozzles-work")" = "$(cat .nozzles-case):$point"
+rm -r -- "$run"
+printf 'Removed %s\n' "$run"

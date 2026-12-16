@@ -1,0 +1,346 @@
+{
+  "CEA_version": "3.3.4",
+  "model": "infinite area chamber, equilibrium expansion",
+  "reactants": {
+    "O2(L)": 90.17,
+    "RP-1": 298.15
+  },
+  "O_F_mass": 2.72,
+  "throat_m2": 0.04635219,
+  "expansion_ratios": {
+    "bell": 13.72454,
+    "ellipse": 24.39957
+  },
+  "points": {
+    "sea-level": {
+      "inlet_total_Pa": 26693828.0,
+      "ambient_Pa": 101325,
+      "cstar_m_s": 1810.7020696109619,
+      "ideal_mdot_kg_s": 683.3357116276802,
+      "stations": {
+        "chamber": {
+          "p_Pa": 26693829.345703125,
+          "T_K": 3889.7813346612106,
+          "molecular_weight_kg_kmol": 24.347873787447345,
+          "frozen_Cp_J_kg_K": 2025.7028455409588,
+          "frozen_Cv_J_kg_K": 1684.2147109882578,
+          "equilibrium_isentropic_exponent": 1.1416361500319736,
+          "viscosity_Pa_s": 0.00011855513548289432,
+          "frozen_Pr": 0.6573979466204682,
+          "Mach": 0.0
+        },
+        "throat": {
+          "p_Pa": 15400199.936394788,
+          "T_K": 3683.999387320132,
+          "molecular_weight_kg_kmol": 24.668033242083272,
+          "frozen_Cp_J_kg_K": 2017.315064375178,
+          "frozen_Cv_J_kg_K": 1680.2590081260087,
+          "equilibrium_isentropic_exponent": 1.1378862605170392,
+          "viscosity_Pa_s": 0.00011434874668415156,
+          "frozen_Pr": 0.6612425710528324,
+          "Mach": 0.9999970381909813
+        },
+        "bell": {
+          "p_Pa": 260043.86956446135,
+          "T_K": 2346.1177157292673,
+          "molecular_weight_kg_kmol": 26.26342363237549,
+          "frozen_Cp_J_kg_K": 1921.199666545446,
+          "frozen_Cv_J_kg_K": 1604.6183207017714,
+          "equilibrium_isentropic_exponent": 1.1769188419093883,
+          "viscosity_Pa_s": 8.41107818547907e-05,
+          "frozen_Pr": 0.6897377635380522,
+          "Mach": 3.2814330082582437,
+          "exit_area_m2": 0.6361624857426,
+          "ideal_Isp_vac_s": 337.53477169697743,
+          "ideal_Isp_at_ambient_s": 327.91577281361737,
+          "ideal_axial_thrust_at_ambient_N": 2197440.3772119298
+        },
+        "ellipse": {
+          "p_Pa": 123602.99475689887,
+          "T_K": 2093.0782228396447,
+          "molecular_weight_kg_kmol": 26.30760684833614,
+          "frozen_Cp_J_kg_K": 1886.8663022819173,
+          "frozen_Cv_J_kg_K": 1570.816649877831,
+          "equilibrium_isentropic_exponent": 1.1907758417068859,
+          "viscosity_Pa_s": 7.75143058768074e-05,
+          "frozen_Pr": 0.6942716562438406,
+          "Mach": 3.6434085386561206,
+          "exit_area_m2": 1.1309735045583,
+          "ideal_Isp_vac_s": 350.60135093500793,
+          "ideal_Isp_at_ambient_s": 333.50063669726546,
+          "ideal_axial_thrust_at_ambient_N": 2234865.857828065
+        }
+      },
+      "surrogate": {
+        "T0_K": 3889.7813346612106,
+        "molWeight": 24.668033242083272,
+        "Cp": 2017.315064375178,
+        "gamma": 1.200596306009152,
+        "mu": 0.00011434874668415156,
+        "Pr": 0.6612425710528324,
+        "R_J_kg_K": 337.0541354699044
+      },
+      "ambient_K": 288.15
+    },
+    "sea-level-70": {
+      "inlet_total_Pa": 18685679.599999998,
+      "ambient_Pa": 101325,
+      "cstar_m_s": 1803.8642954642476,
+      "ideal_mdot_kg_s": 480.1481870205853,
+      "stations": {
+        "chamber": {
+          "p_Pa": 18685679.626464844,
+          "T_K": 3836.4199177405385,
+          "molecular_weight_kg_kmol": 24.224927782035113,
+          "frozen_Cp_J_kg_K": 2022.4009413287506,
+          "frozen_Cv_J_kg_K": 1679.1796911021172,
+          "equilibrium_isentropic_exponent": 1.1398526358700984,
+          "viscosity_Pa_s": 0.0001172917124109045,
+          "frozen_Pr": 0.6563310874137335,
+          "Mach": 0.0
+        },
+        "throat": {
+          "p_Pa": 10787514.798411533,
+          "T_K": 3637.9412714548935,
+          "molecular_weight_kg_kmol": 24.552462479176945,
+          "frozen_Cp_J_kg_K": 2014.2408542378525,
+          "frozen_Cv_J_kg_K": 1675.598243255285,
+          "equilibrium_isentropic_exponent": 1.1359704974775464,
+          "viscosity_Pa_s": 0.00011322711668138326,
+          "frozen_Pr": 0.6603579376621251,
+          "Mach": 0.999996764358635
+        },
+        "bell": {
+          "p_Pa": 184119.7362007514,
+          "T_K": 2355.038869201161,
+          "molecular_weight_kg_kmol": 26.246823628487608,
+          "frozen_Cp_J_kg_K": 1922.29068715669,
+          "frozen_Cv_J_kg_K": 1605.5091170250703,
+          "equilibrium_isentropic_exponent": 1.17283141759234,
+          "viscosity_Pa_s": 8.433108257995175e-05,
+          "frozen_Pr": 0.6893757633535119,
+          "Mach": 3.2693990930802035,
+          "exit_area_m2": 0.6361624857426,
+          "ideal_Isp_vac_s": 336.72434035128566,
+          "ideal_Isp_at_ambient_s": 323.0348052769298,
+          "ideal_axial_thrust_at_ambient_N": 1521056.2911940564
+        },
+        "ellipse": {
+          "p_Pa": 87628.38986640274,
+          "T_K": 2105.7346419078012,
+          "molecular_weight_kg_kmol": 26.302399876929552,
+          "frozen_Cp_J_kg_K": 1888.7709433154293,
+          "frozen_Cv_J_kg_K": 1572.6587239398561,
+          "equilibrium_isentropic_exponent": 1.1887826409037425,
+          "viscosity_Pa_s": 7.784936694971807e-05,
+          "frozen_Pr": 0.6939953743067467,
+          "Mach": 3.6253430854206257,
+          "exit_area_m2": 1.1309735045583,
+          "ideal_Isp_vac_s": 349.90080129740846,
+          "ideal_Isp_at_ambient_s": 325.56346326537226,
+          "ideal_axial_thrust_at_ambient_N": 1532962.8445399143
+        }
+      },
+      "surrogate": {
+        "T0_K": 3836.4199177405385,
+        "molWeight": 24.552462479176945,
+        "Cp": 2014.2408542378525,
+        "gamma": 1.2021011256762895,
+        "mu": 0.00011322711668138326,
+        "Pr": 0.6603579376621251,
+        "R_J_kg_K": 338.6406811620127
+      },
+      "ambient_K": 288.15
+    },
+    "mid-ascent": {
+      "inlet_total_Pa": 24024445.2,
+      "ambient_Pa": 26000,
+      "cstar_m_s": 1808.7027811830121,
+      "ideal_mdot_kg_s": 615.6819462767834,
+      "stations": {
+        "chamber": {
+          "p_Pa": 24024444.580078125,
+          "T_K": 3874.041422160333,
+          "molecular_weight_kg_kmol": 24.311480873540358,
+          "frozen_Cp_J_kg_K": 2024.7286593800138,
+          "frozen_Cv_J_kg_K": 1682.7293363750057,
+          "equilibrium_isentropic_exponent": 1.1411115443334638,
+          "viscosity_Pa_s": 0.00011818241457755652,
+          "frozen_Pr": 0.6570875723184623,
+          "Mach": 0.0
+        },
+        "throat": {
+          "p_Pa": 13862988.194508009,
+          "T_K": 3670.440382326968,
+          "molecular_weight_kg_kmol": 24.63391380802841,
+          "frozen_Cp_J_kg_K": 2016.4106303944895,
+          "frozen_Cv_J_kg_K": 1678.8877314838735,
+          "equilibrium_isentropic_exponent": 1.1373188982927562,
+          "viscosity_Pa_s": 0.00011401846372488227,
+          "frozen_Pr": 0.6609868118889322,
+          "Mach": 0.9999969519884653
+        },
+        "bell": {
+          "p_Pa": 234826.78564662547,
+          "T_K": 2348.829912136565,
+          "molecular_weight_kg_kmol": 26.258914031951164,
+          "frozen_Cp_J_kg_K": 1921.5327007583635,
+          "frozen_Cv_J_kg_K": 1604.896986505934,
+          "equilibrium_isentropic_exponent": 1.1757802361125238,
+          "viscosity_Pa_s": 8.417810868161004e-05,
+          "frozen_Pr": 0.6896343441604176,
+          "Mach": 3.277805458493679,
+          "exit_area_m2": 0.6361624857426,
+          "ideal_Isp_vac_s": 337.3007453119195,
+          "ideal_Isp_at_ambient_s": 334.5612894414335,
+          "ideal_axial_thrust_at_ambient_N": 2020006.5784050697
+        },
+        "ellipse": {
+          "p_Pa": 111655.25498403884,
+          "T_K": 2096.7798513704743,
+          "molecular_weight_kg_kmol": 26.30621493359917,
+          "frozen_Cp_J_kg_K": 1887.4249194560803,
+          "frozen_Cv_J_kg_K": 1571.3585442292729,
+          "equilibrium_isentropic_exponent": 1.1902333790364592,
+          "viscosity_Pa_s": 7.761242170126313e-05,
+          "frozen_Pr": 0.6941931724634429,
+          "Mach": 3.6380956332007934,
+          "exit_area_m2": 1.1309735045583,
+          "ideal_Isp_vac_s": 350.39942399124635,
+          "ideal_Isp_at_ambient_s": 345.5292028199842,
+          "ideal_axial_thrust_at_ambient_N": 2086228.3974715814
+        }
+      },
+      "surrogate": {
+        "T0_K": 3874.041422160333,
+        "molWeight": 24.63391380802841,
+        "Cp": 2016.4106303944895,
+        "gamma": 1.201038212655096,
+        "mu": 0.00011401846372488227,
+        "Pr": 0.6609868118889322,
+        "R_J_kg_K": 337.5209754709576
+      },
+      "ambient_K": 225
+    },
+    "upper-ascent": {
+      "inlet_total_Pa": 26693828.0,
+      "ambient_Pa": 1000,
+      "cstar_m_s": 1810.7020696109619,
+      "ideal_mdot_kg_s": 683.3357116276802,
+      "stations": {
+        "chamber": {
+          "p_Pa": 26693829.345703125,
+          "T_K": 3889.7813346612106,
+          "molecular_weight_kg_kmol": 24.347873787447345,
+          "frozen_Cp_J_kg_K": 2025.7028455409588,
+          "frozen_Cv_J_kg_K": 1684.2147109882578,
+          "equilibrium_isentropic_exponent": 1.1416361500319736,
+          "viscosity_Pa_s": 0.00011855513548289432,
+          "frozen_Pr": 0.6573979466204682,
+          "Mach": 0.0
+        },
+        "throat": {
+          "p_Pa": 15400199.936394788,
+          "T_K": 3683.999387320132,
+          "molecular_weight_kg_kmol": 24.668033242083272,
+          "frozen_Cp_J_kg_K": 2017.315064375178,
+          "frozen_Cv_J_kg_K": 1680.2590081260087,
+          "equilibrium_isentropic_exponent": 1.1378862605170392,
+          "viscosity_Pa_s": 0.00011434874668415156,
+          "frozen_Pr": 0.6612425710528324,
+          "Mach": 0.9999970381909813
+        },
+        "bell": {
+          "p_Pa": 260043.86956446135,
+          "T_K": 2346.1177157292673,
+          "molecular_weight_kg_kmol": 26.26342363237549,
+          "frozen_Cp_J_kg_K": 1921.199666545446,
+          "frozen_Cv_J_kg_K": 1604.6183207017714,
+          "equilibrium_isentropic_exponent": 1.1769188419093883,
+          "viscosity_Pa_s": 8.41107818547907e-05,
+          "frozen_Pr": 0.6897377635380522,
+          "Mach": 3.2814330082582437,
+          "exit_area_m2": 0.6361624857426,
+          "ideal_Isp_vac_s": 337.53477169697743,
+          "ideal_Isp_at_ambient_s": 337.43983955897244,
+          "ideal_axial_thrust_at_ambient_N": 2261263.3785940567
+        },
+        "ellipse": {
+          "p_Pa": 123602.99475689887,
+          "T_K": 2093.0782228396447,
+          "molecular_weight_kg_kmol": 26.30760684833614,
+          "frozen_Cp_J_kg_K": 1886.8663022819173,
+          "frozen_Cv_J_kg_K": 1570.816649877831,
+          "equilibrium_isentropic_exponent": 1.1907758417068859,
+          "viscosity_Pa_s": 7.75143058768074e-05,
+          "frozen_Pr": 0.6942716562438406,
+          "Mach": 3.6434085386561206,
+          "exit_area_m2": 1.1309735045583,
+          "ideal_Isp_vac_s": 350.60135093500793,
+          "ideal_Isp_at_ambient_s": 350.432580007421,
+          "ideal_axial_thrust_at_ambient_N": 2348330.7746728766
+        }
+      },
+      "surrogate": {
+        "T0_K": 3889.7813346612106,
+        "molWeight": 24.668033242083272,
+        "Cp": 2017.315064375178,
+        "gamma": 1.200596306009152,
+        "mu": 0.00011434874668415156,
+        "Pr": 0.6612425710528324,
+        "R_J_kg_K": 337.0541354699044
+      },
+      "ambient_K": 230
+    }
+  },
+  "mixture_sweep_sea_level_Isp_s": {
+    "2.2": {
+      "bell": 320.84965405979176,
+      "ellipse": 324.1145925363361
+    },
+    "2.4": {
+      "bell": 325.44597349852705,
+      "ellipse": 329.5201360428626
+    },
+    "2.5": {
+      "bell": 326.84898391178933,
+      "ellipse": 331.37305243310317
+    },
+    "2.6": {
+      "bell": 327.67224890938417,
+      "ellipse": 332.67129874202385
+    },
+    "2.65": {
+      "bell": 327.87057795635616,
+      "ellipse": 333.11331206312235
+    },
+    "2.7": {
+      "bell": 327.9300278126909,
+      "ellipse": 333.4174933310014
+    },
+    "2.72": {
+      "bell": 327.91577281361737,
+      "ellipse": 333.50063669726546
+    },
+    "2.75": {
+      "bell": 327.85468232143404,
+      "ellipse": 333.58418743554705
+    },
+    "2.8": {
+      "bell": 327.65079266519945,
+      "ellipse": 333.61429726719956
+    },
+    "2.9": {
+      "bell": 326.8975417971847,
+      "ellipse": 333.2752890294436
+    },
+    "3.0": {
+      "bell": 325.77858657695214,
+      "ellipse": 332.4512036721491
+    },
+    "3.2": {
+      "bell": 322.90870562432076,
+      "ellipse": 329.81741575886883
+    }
+  }
+}

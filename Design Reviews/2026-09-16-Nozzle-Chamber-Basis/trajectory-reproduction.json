@@ -1,0 +1,32 @@
+{
+  "0.5": {
+    "altitude_m": 203262.96439798456,
+    "radial_velocity_m_s": 15.170415976186145,
+    "tangential_velocity_m_s": 7817.793107045592,
+    "circular_velocity_m_s": 7782.331846259188,
+    "burn_time_s": 330.15227756277716,
+    "cutoff_mass_kg": 230293.3883025338,
+    "propellant_burned_kg": 3269706.611697466,
+    "propellant_remaining_above_minimum_kg": 40293.3883025338,
+    "max_q_Pa": 26902.000706442068,
+    "max_aoa_deg": 7.549617492564006,
+    "impacted": false,
+    "minimum_throttle_fraction": 0.16350638565689782,
+    "average_flow_per_engine_kg_s": 495.1815925419058
+  },
+  "0.25": {
+    "altitude_m": 203262.58571624476,
+    "radial_velocity_m_s": 15.167876865726633,
+    "tangential_velocity_m_s": 7817.790346000819,
+    "circular_velocity_m_s": 7782.332070149781,
+    "burn_time_s": 330.15227756277716,
+    "cutoff_mass_kg": 230293.62099673622,
+    "propellant_burned_kg": 3269706.379003264,
+    "propellant_remaining_above_minimum_kg": 40293.62099673622,
+    "max_q_Pa": 26901.987520801013,
+    "max_aoa_deg": 7.565788204348786,
+    "impacted": false,
+    "minimum_throttle_fraction": 0.1635065508678415,
+    "average_flow_per_engine_kg_s": 495.1815573014701
+  }
+}

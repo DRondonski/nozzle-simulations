@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# NOZZLES | Plot previously saved flow data. No OpenFOAM utility is launched.
+set -euo pipefail
+cd "$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+if [ "$#" -gt 1 ]; then
+    printf '%s\n' 'Usage: ./Allgraphs [sea-level|sea-level-70|mid-ascent|upper-ascent]' >&2
+    exit 2
+fi
+point=${1:-sea-level}
+case "$point" in
+    --help|-h)
+        printf '%s\n' 'Usage: ./Allgraphs [sea-level|sea-level-70|mid-ascent|upper-ascent]'
+        printf '%s\n' 'Run after Allrun finishes. Set PV_PYTHON if pvpython is outside PATH.'
+        printf '%s\n' 'Includes thrust, Mach, flow slices, mass storage and numerical-health diagnostics.'
+        exit 0 ;;
+    sea-level|sea-level-70|mid-ascent|upper-ascent) ;;
+    *) printf 'Unknown operating point: %s\n' "$point" >&2; exit 2 ;;
+esac
+if [ ! -f "work/$point/.nozzles-work" ]; then
+    printf 'Missing prepared run folder: %s/work/%s\n' "$(pwd -P)" "$point" >&2
+    printf '%s\n' 'Run Allrun from this case directory first.' >&2
+    exit 1
+fi
+if [ -n "${PV_PYTHON:-}" ]; then
+    interpreter=$PV_PYTHON
+elif command -v pvpython >/dev/null 2>&1; then
+    interpreter=$(command -v pvpython)
+elif [ -x /Applications/ParaView-6.0.0.app/Contents/bin/pvpython ]; then
+    interpreter=/Applications/ParaView-6.0.0.app/Contents/bin/pvpython
+else
+    printf '%s\n' 'Cannot find ParaView pvpython. Install ParaView with its Python support in this environment or set PV_PYTHON to its pvpython executable.' >&2
+    exit 1
+fi
+if [ ! -x "$interpreter" ]; then
+    printf 'PV_PYTHON is not executable: %s\n' "$interpreter" >&2
+    exit 1
+fi
+printf 'NOZZLES | Graphing saved results from %s/work/%s\n' "$(pwd -P)" "$point"
+printf '%s\n' 'Reading saved data only: up to 20 plots plus CSV tables; unavailable diagnostics are explained in the summary.'
+exec "$interpreter" --no-mpi ../plot_results.py "work/$point"

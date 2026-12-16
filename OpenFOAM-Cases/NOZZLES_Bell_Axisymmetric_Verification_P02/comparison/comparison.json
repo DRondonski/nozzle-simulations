@@ -1,0 +1,38 @@
+{
+  "status": "VERIFICATION EVIDENCE ONLY; no automatic engine-validation declaration",
+  "proposed_screening_targets": {
+    "NASA_Mach_normalized_RMSE_pct": 3,
+    "NASA_pressure_over_p0_RMSE": 0.02,
+    "medium_fine_thrust_change_pct": 1,
+    "medium_fine_mass_flow_change_pct": 1,
+    "angle_thrust_change_pct": 0.5,
+    "native_sampled_mass_balance_defect_pct": 0.1
+  },
+  "checks": {
+    "nasa_grid": {
+      "status": "PENDING",
+      "missing": [
+        "nasa-coarse",
+        "nasa-medium",
+        "nasa-fine"
+      ]
+    },
+    "bell_grid": {
+      "status": "PENDING",
+      "missing": [
+        "bell-coarse",
+        "bell-medium",
+        "bell-fine"
+      ]
+    },
+    "bell-medium-angle2p5": {
+      "status": "PENDING"
+    },
+    "bell-medium-co015": {
+      "status": "PENDING"
+    },
+    "bell-medium-second": {
+      "status": "PENDING"
+    }
+  }
+}

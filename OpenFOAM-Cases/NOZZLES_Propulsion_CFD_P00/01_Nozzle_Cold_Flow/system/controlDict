@@ -1,0 +1,96 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    location "system";
+    object controlDict;
+}
+
+application rhoCentralFoam;
+startFrom startTime;
+startTime 0;
+stopAt endTime;
+endTime 0.012;
+deltaT 2e-7;
+writeControl adjustableRunTime;
+writeInterval 0.001;
+purgeWrite 0;
+writeFormat ascii;
+writePrecision 9;
+writeCompression off;
+timeFormat general;
+timePrecision 9;
+runTimeModifiable false;
+adjustTimeStep yes;
+maxCo 0.25;
+maxDeltaT 2e-6;
+functions
+{
+    MachNo
+    {
+        type MachNo;
+        libs (fieldFunctionObjects);
+        executeControl writeTime;
+        writeControl writeTime;
+    }
+
+    inlet_sum
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name inlet;
+        operation sum;
+        fields (phi);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    inlet_areaAverage
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name inlet;
+        operation areaAverage;
+        fields (p T U);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    outlet_sum
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name outlet;
+        operation sum;
+        fields (phi);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    outlet_areaAverage
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name outlet;
+        operation areaAverage;
+        fields (p T U);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    axialProbes
+    {
+        type probes;
+        libs (sampling);
+        writeControl writeTime;
+        fields (p T U);
+        probeLocations ((0.004 0.0002 0) (0.1198 0.0002 0)
+                        (0.1202 0.0002 0) (0.18 0.0002 0) (0.236 0.0002 0));
+    }
+
+}

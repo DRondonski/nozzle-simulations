@@ -1,0 +1,57 @@
+{
+  "CAD_source": "/Users/davidb.rondon/OpenFOAMv2412/Rocket-Nozzle-Tests/Design Reviews/2026-11-12-Neural-Nozzle-Iteration/Models/NOZZLES Earth Departure.FCStd",
+  "CAD_sha256": "d05dca259b847b91e5132a3e2d0fb780864b4608e79b78997d8908d1a05f108f",
+  "geometry_unchanged": true,
+  "envelope_wall_m": 0.006680713963,
+  "flow_direction": "+Z",
+  "meridian_extraction": "Cubic Bezier poles from the revolved surfaces in the original gas STEP; original millimetres converted to metres",
+  "source_hashes": {
+    "nozzleGas_mm.step": "89b9423a28ca9e552bca8df643e1bd35c755203b06f6bf07ce159d9c03bb9b83",
+    "nozzleOuterEnvelope_mm.step": "591bdf104ea7bd95ca8a0f512b722d3201243a4ed96b8c509030fe8234011d89",
+    "geometry-basis.json": "a730c4f27a1e6a29392bda21fd0d8ef069d1974fd387cb1286a981d3f7bcb0f4"
+  },
+  "native_parameters": {
+    "B3": {
+      "address": "B3",
+      "content": "=121.4675266 mm",
+      "alias": "ThroatRadius"
+    },
+    "B4": {
+      "address": "B4",
+      "content": "13.72454013",
+      "foregroundColor": "#143347ff",
+      "backgroundColor": "#b2dbefff",
+      "alias": "ExpansionRatio"
+    },
+    "B5": {
+      "address": "B5",
+      "content": "0.59",
+      "foregroundColor": "#143347ff",
+      "backgroundColor": "#b2dbefff",
+      "alias": "LengthFraction"
+    },
+    "B6": {
+      "address": "B6",
+      "content": "=17 deg",
+      "foregroundColor": "#143347ff",
+      "backgroundColor": "#b2dbefff",
+      "alias": "ExitAngle"
+    },
+    "B7": {
+      "address": "B7",
+      "content": "=6.680713963 mm",
+      "alias": "EnvelopeWall"
+    },
+    "B8": {
+      "address": "B8",
+      "content": "=145.7610319 mm",
+      "alias": "InletLength"
+    },
+    "B9": {
+      "address": "B9",
+      "content": "1.28",
+      "alias": "InletRadiusFactor"
+    }
+  },
+  "ambient_domain_note": "Axisymmetric cylinder of radius 5 m, inlet-flush and 12 m after the lip; the old 3-D outer box was square. This is not an identical outer-boundary geometry."
+}

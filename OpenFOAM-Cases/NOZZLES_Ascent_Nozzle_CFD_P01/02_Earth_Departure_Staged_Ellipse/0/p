@@ -1,0 +1,42 @@
+// NOZZLES | P01 | OpenCFD OpenFOAM v2412
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+
+// The launcher inserts the selected point’s SI values.
+
+dimensions      [1 -1 -2 0 0 0 0];
+internalField   uniform 101325;
+boundaryField
+{
+    inlet
+    {
+        type            totalPressure;
+        psi             thermo:psi;
+        gamma           1.20059630601;
+        p0              uniform 26693828;
+        value           uniform 26693828;
+    }
+    nozzleWall { type zeroGradient; }
+    farfield
+    {
+        type            totalPressure;
+        psi             thermo:psi;
+        gamma           1.20059630601;
+        p0              uniform 101325;
+        value           uniform 101325;
+    }
+    downstream
+    {
+        type            waveTransmissive;
+        psi             thermo:psi;
+        gamma           1.20059630601;
+        fieldInf        101325;
+        lInf            12;
+        value           uniform 101325;
+    }
+}

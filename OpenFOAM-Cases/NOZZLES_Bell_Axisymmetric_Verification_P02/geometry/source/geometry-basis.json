@@ -1,0 +1,20 @@
+{
+  "native_source": "2026-11-12-Neural-Nozzle-Iteration/Models/NOZZLES Earth Departure.FCStd",
+  "native_sha256": "d05dca259b847b91e5132a3e2d0fb780864b4608e79b78997d8908d1a05f108f",
+  "step_units": "millimetres",
+  "mesh_units": "metres",
+  "flow_direction": "+Z",
+  "throat_z_m": 0.0,
+  "throat_area_m2": 0.046352189041978444,
+  "inlet_z_m": -0.1457610319,
+  "lip_z_m": 0.7233911168087818,
+  "inlet_area_m2": 0.07594342652637748,
+  "exit_area_m2": 0.6361624786199793,
+  "exit_to_throat": 13.72454013,
+  "plume_half_width_m": 5.0,
+  "downstream_distance_m": 12.0,
+  "upstream_box_plane_z_m": -0.1457610319,
+  "nozzle_outer_surface": "illustrative exterior from the same FreeCAD design",
+  "gas_volume_m3": 1286.9056272090168,
+  "nozzle_solid_volume_m3": 0.009587661861242092
+}

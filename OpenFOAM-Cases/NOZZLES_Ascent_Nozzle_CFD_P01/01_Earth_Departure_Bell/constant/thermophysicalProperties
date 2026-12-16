@@ -1,0 +1,26 @@
+// NOZZLES | P01 | OpenCFD OpenFOAM v2412
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      thermophysicalProperties;
+}
+
+// Single surrogate gas used across the whole domain, including the ambient.
+thermoType
+{
+    type            hePsiThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          hConst;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+mixture
+{
+    specie          { molWeight 24.6680332421; }
+    thermodynamics  { Cp 2017.31506438; Hf 0; }
+    transport       { mu 0.000114348746684; Pr 0.661242571053; }
+}

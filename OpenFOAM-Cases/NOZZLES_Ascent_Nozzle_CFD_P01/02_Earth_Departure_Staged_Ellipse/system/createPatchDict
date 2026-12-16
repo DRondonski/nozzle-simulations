@@ -1,0 +1,18 @@
+// NOZZLES | Convert the imported raw wall into the final nozzle wall.
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object createPatchDict;
+}
+pointSync false;
+patches
+(
+    {
+        name nozzleWall;
+        patchInfo { type wall; }
+        constructFrom patches;
+        patches (nozzleWallRaw);
+    }
+);

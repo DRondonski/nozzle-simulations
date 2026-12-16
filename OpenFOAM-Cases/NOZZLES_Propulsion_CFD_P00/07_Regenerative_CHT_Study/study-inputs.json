@@ -1,0 +1,12 @@
+{
+  "status": "blocked_pending_physical_inputs",
+  "candidate_solver": "chtMultiRegionFoam",
+  "required": {
+    "coolant_fluid_and_state": null,
+    "solid_material_properties_vs_temperature": null,
+    "channel_wall_and_interface_cad": null,
+    "hot_side_heat_flux_or_coupling_plan": null,
+    "coolant_inlet_and_outlet_conditions": null,
+    "wall_and_coolant_temperature_validation_data": null
+  }
+}

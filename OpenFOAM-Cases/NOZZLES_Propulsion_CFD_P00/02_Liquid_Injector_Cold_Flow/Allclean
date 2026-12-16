@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -P -- "$(dirname -- "$0")"
+[[ $# == 1 && "$1" == --yes ]] || {
+    printf '%s\n' 'Usage: ./Allclean --yes' 'Deletes the generated work/ copy, including its mesh, logs and results.'
+    exit 2
+}
+[[ -f .nozzles-case && ! -L .nozzles-case ]] || exit 1
+[[ -e work || -L work ]] || exit 0
+[[ -d work && ! -L work && -f work/.nozzles-work && ! -L work/.nozzles-work ]] || {
+    echo 'Refusing to delete unmarked work/.' >&2; exit 1;
+}
+[[ "$(cat work/.nozzles-work)" == NOZZLES_P00_GENERATED_WORK ]] || exit 1
+rm -rf -- work

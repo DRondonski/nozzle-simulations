@@ -1,0 +1,73 @@
+{
+  "sha256": "f51882f6c044fd86e5dbde50ac297d03f42117949e4ea41370c21ee9563d54de",
+  "nozzle_passage_cells": 224234,
+  "nozzle_lip_internal_faces": 5469,
+  "nozzle_lip_interface_area_m2": 1.1307226899139788,
+  "inlet_plane_ambient_open_area_m2": 99.87316334240776,
+  "interior_wall_faces": 15512,
+  "exterior_wall_and_lip_faces": 17381,
+  "total_cell_volume_m3": 1324.9357545567289,
+  "cells": 1492052,
+  "points": 250782,
+  "inverted_or_zero_volume_cells": 0,
+  "patch_counts": {
+    "inlet": 491,
+    "nozzleWall": 32893,
+    "farfield": 13324,
+    "downstream": 790
+  },
+  "patch_areas_m2": {
+    "inlet": 0.09720913187081426,
+    "nozzleWall": 5.878389888256473,
+    "farfield": 629.8731633424077,
+    "downstream": 100.0
+  },
+  "mean_ratio_quality": {
+    "min": 0.2832411600428762,
+    "p01": 0.4639521690879166,
+    "median": 0.8540467151369062,
+    "p95": 0.959435521163835,
+    "max": 0.9999979042105605
+  },
+  "cells_mean_ratio_below_0_2": 0,
+  "internal_face_nonorthogonality_deg": {
+    "min": 0.0,
+    "p01": 1.1770314861385767,
+    "median": 17.528676109373023,
+    "p95": 35.893128151095,
+    "max": 76.2347072586331
+  },
+  "internal_faces_above_70_deg": 3,
+  "internal_faces_above_80_deg": 0,
+  "throat_zone_edge_median_mm": 16.87465306334581,
+  "throat_zone_cell_count": 42523,
+  "geometry": {
+    "native_source": "2026-11-14-Staged-Ellipse-Nozzle/NOZZLES Staged Ellipse Nozzle.FCStd",
+    "native_sha256": "91ee15e387e5b18a658c28ec2e5ad30ad84a107a85672eaf8f8daec158372da6",
+    "step_units": "millimetres",
+    "mesh_units": "metres",
+    "flow_direction": "+Z",
+    "throat_z_m": 0.0,
+    "throat_area_m2": 0.04635218904197846,
+    "inlet_z_m": -0.3,
+    "lip_z_m": 0.95,
+    "inlet_area_m2": 0.09745547746075967,
+    "exit_area_m2": 1.1309733552923256,
+    "exit_to_throat": 24.399567284040664,
+    "plume_half_width_m": 5.0,
+    "downstream_distance_m": 12.0,
+    "upstream_box_plane_z_m": -0.3,
+    "nozzle_outer_surface": "illustrative exterior from the same FreeCAD design",
+    "gas_volume_m3": 1324.9357545131804,
+    "nozzle_solid_volume_m3": 0.06424553847479489
+  },
+  "near_lip_cut_m2": 1.1281065243349109,
+  "throat_cut_m2": 0.046281919038997005,
+  "connected_fluid_regions": 1,
+  "initial_fields": [
+    "p",
+    "T",
+    "U"
+  ],
+  "reporter_test": "Matches analytical flux and excludes deliberately reversed exterior flow."
+}

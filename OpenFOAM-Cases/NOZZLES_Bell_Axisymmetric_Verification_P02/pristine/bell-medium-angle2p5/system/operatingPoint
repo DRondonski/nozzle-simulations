@@ -1,0 +1,8 @@
+// NOZZLES | Axisymmetric verification P02 | OpenCFD v2412
+FoamFile { version 2.0; format ascii; class dictionary; object operatingPoint; }
+
+pTotal           26693828;
+tTotal           3889.78133466;
+pAmbient         101325;
+tAmbient         288.15;
+gammaModel       1.20059630601;

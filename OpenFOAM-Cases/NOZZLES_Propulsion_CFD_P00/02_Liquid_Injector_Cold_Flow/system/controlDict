@@ -1,0 +1,101 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    location "system";
+    object controlDict;
+}
+
+application simpleFoam;
+startFrom startTime;
+startTime 0;
+stopAt endTime;
+endTime 1500;
+deltaT 1;
+writeControl timeStep;
+writeInterval 250;
+purgeWrite 0;
+writeFormat ascii;
+writePrecision 9;
+writeCompression off;
+timeFormat general;
+timePrecision 9;
+runTimeModifiable false;
+
+functions
+{
+
+    feed_sum
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name feed;
+        operation sum;
+        fields (phi);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    feed_areaAverage
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name feed;
+        operation areaAverage;
+        fields (p U);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    elementA_sum
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name elementA;
+        operation sum;
+        fields (phi);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    elementA_areaAverage
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name elementA;
+        operation areaAverage;
+        fields (p U);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    elementB_sum
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name elementB;
+        operation sum;
+        fields (phi);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    elementB_areaAverage
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name elementB;
+        operation areaAverage;
+        fields (p U);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+}

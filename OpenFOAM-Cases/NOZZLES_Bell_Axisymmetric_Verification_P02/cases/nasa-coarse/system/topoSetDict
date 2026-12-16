@@ -1,0 +1,17 @@
+// NOZZLES | Axisymmetric verification P02 | OpenCFD v2412
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+
+actions
+(
+    { name nozzleCells; type cellSet; action new; source zoneToCell; zone nozzlePassage; }
+    {
+        name exitFaces; type faceSet; action new; source boxToFace;
+        box (-0.017551102793144 -0.017551102793144 0.25399999) (0.017551102793144 0.017551102793144 0.25400001);
+    }
+    {
+        name nozzleExit; type faceZoneSet; action new; source setsToFaceZone;
+        faceSet exitFaces;
+        cellSet nozzleCells;
+        flip false;
+    }
+);

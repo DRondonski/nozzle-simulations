@@ -1,0 +1,73 @@
+{
+  "sha256": "04b9575732d8c4e83daf16796432ef2256f09100162131aee88501b13fe15eec",
+  "nozzle_passage_cells": 112187,
+  "nozzle_lip_internal_faces": 3089,
+  "nozzle_lip_interface_area_m2": 0.6359109742120614,
+  "inlet_plane_ambient_open_area_m2": 99.91763581266864,
+  "interior_wall_faces": 9302,
+  "exterior_wall_and_lip_faces": 9860,
+  "total_cell_volume_m3": 1286.905628329391,
+  "cells": 1155326,
+  "points": 193467,
+  "inverted_or_zero_volume_cells": 0,
+  "patch_counts": {
+    "inlet": 391,
+    "nozzleWall": 19162,
+    "farfield": 13471,
+    "downstream": 780
+  },
+  "patch_areas_m2": {
+    "inlet": 0.07569690758299386,
+    "nozzleWall": 3.162134411510418,
+    "farfield": 614.6837217610199,
+    "downstream": 100.0
+  },
+  "mean_ratio_quality": {
+    "min": 0.19877178765423364,
+    "p01": 0.4638013999959725,
+    "median": 0.8542974156921811,
+    "p95": 0.9597661594870897,
+    "max": 0.9999959490421353
+  },
+  "cells_mean_ratio_below_0_2": 1,
+  "internal_face_nonorthogonality_deg": {
+    "min": 0.0,
+    "p01": 1.1603657553692925,
+    "median": 17.515336006303183,
+    "p95": 35.928358470279555,
+    "max": 69.93463075507772
+  },
+  "internal_faces_above_70_deg": 0,
+  "internal_faces_above_80_deg": 0,
+  "throat_zone_edge_median_mm": 16.94530610161969,
+  "throat_zone_cell_count": 48735,
+  "geometry": {
+    "native_source": "2026-11-12-Neural-Nozzle-Iteration/Models/NOZZLES Earth Departure.FCStd",
+    "native_sha256": "d05dca259b847b91e5132a3e2d0fb780864b4608e79b78997d8908d1a05f108f",
+    "step_units": "millimetres",
+    "mesh_units": "metres",
+    "flow_direction": "+Z",
+    "throat_z_m": 0.0,
+    "throat_area_m2": 0.046352189041978444,
+    "inlet_z_m": -0.1457610319,
+    "lip_z_m": 0.7233911168087818,
+    "inlet_area_m2": 0.07594342652637748,
+    "exit_area_m2": 0.6361624786199793,
+    "exit_to_throat": 13.72454013,
+    "plume_half_width_m": 5.0,
+    "downstream_distance_m": 12.0,
+    "upstream_box_plane_z_m": -0.1457610319,
+    "nozzle_outer_surface": "illustrative exterior from the same FreeCAD design",
+    "gas_volume_m3": 1286.9056272090168,
+    "nozzle_solid_volume_m3": 0.009587661861242092
+  },
+  "near_lip_cut_m2": 0.6341407714312312,
+  "throat_cut_m2": 0.046271425674683675,
+  "connected_fluid_regions": 1,
+  "initial_fields": [
+    "p",
+    "T",
+    "U"
+  ],
+  "reporter_test": "Matches analytical flux and excludes deliberately reversed exterior flow."
+}

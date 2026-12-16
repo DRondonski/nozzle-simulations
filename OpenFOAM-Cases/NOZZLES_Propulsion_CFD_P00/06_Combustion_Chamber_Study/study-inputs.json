@@ -1,0 +1,12 @@
+{
+  "status": "blocked_pending_physical_inputs",
+  "candidate_gas_solver": "reactingFoam",
+  "required": {
+    "fluid_phase_and_species_per_inlet": null,
+    "inlet_profiles_with_units": null,
+    "chemistry_and_thermo_sources": null,
+    "phase_or_spray_model_selection": null,
+    "mesh_and_wall_thermal_conditions": null,
+    "synchronized_validation_data": null
+  }
+}

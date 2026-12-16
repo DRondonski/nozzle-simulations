@@ -1,0 +1,36 @@
+{
+  "status": "preliminary_no_design_inputs",
+  "nozzle": {
+    "cad_file": null,
+    "cad_revision": null,
+    "cad_sha256": null,
+    "source_units": null,
+    "flow_axis_and_origin": null,
+    "verified_throat_area_m2": null,
+    "inlet_and_exit_station_coordinates_m": null,
+    "internal_fluid_surface_and_patch_map": null,
+    "chamber_total_pressure_Pa_absolute": null,
+    "chamber_total_temperature_K": null,
+    "gas_composition_or_thermo_model": null,
+    "ambient_pressure_Pa_absolute": null,
+    "wall_thermal_condition": null,
+    "wall_motion_or_startup_schedule_if_any": null,
+    "test_data_and_acceptance_tolerances": null
+  },
+  "injector": {
+    "liquid_and_oxidizer_separately": null,
+    "temperature_and_absolute_pressures": null,
+    "measured_flow_split_and_pressure_drop": null,
+    "orifice_and_manifold_cad": null
+  },
+  "body": {
+    "exterior_cad": null,
+    "trajectory_Mach_Re_alpha_beta": null,
+    "force_axes_reference_area_and_length": null
+  },
+  "cooling": {
+    "channel_and_solid_cad": null,
+    "coolant_state_flow_and_pressure": null,
+    "materials_and_hot_side_boundary": null
+  }
+}

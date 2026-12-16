@@ -1,0 +1,9 @@
+{
+  "expected_cells": 2880,
+  "macro_blocks": 10,
+  "macro_connectivity": "closed and conformal",
+  "circumferential_cells": 1,
+  "wedge_angle_degrees": 5.0,
+  "full_nozzle_projection_scale": 72.09146648398465,
+  "runtime_mesh_check": "NOT RUN: blockMesh and checkMesh are operator-only"
+}

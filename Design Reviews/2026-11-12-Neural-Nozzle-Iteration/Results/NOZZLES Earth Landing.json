@@ -1,0 +1,713 @@
+{
+  "start": {
+    "design": [
+      6.0,
+      0.73,
+      11.0
+    ],
+    "score": 0.9615529691576887,
+    "mean_cf": 1.520097090947853,
+    "min_cf": 1.4326304242811865,
+    "compactness": 0.46111817494164403,
+    "max_wall_angle_deg": 23.60153407379637,
+    "min_exit_to_ambient": 0.6151758360590953,
+    "feasible": true
+  },
+  "reference": {
+    "design": [
+      6.0,
+      0.73,
+      11.0
+    ],
+    "score": 0.9615529691576887,
+    "mean_cf": 1.520097090947853,
+    "min_cf": 1.4326304242811865,
+    "compactness": 0.46111817494164403,
+    "max_wall_angle_deg": 23.60153407379637,
+    "min_exit_to_ambient": 0.6151758360590953,
+    "feasible": true
+  },
+  "selected": {
+    "design": [
+      3.70915419,
+      0.55951689,
+      11.51825449
+    ],
+    "score": 0.9844423409755184,
+    "mean_cf": 1.499682163621413,
+    "min_cf": 1.4456109380960798,
+    "compactness": 0.35454225028249364,
+    "max_wall_angle_deg": 30.20493213605963,
+    "min_exit_to_ambient": 1.2079622019756273,
+    "feasible": true
+  },
+  "random_control": {
+    "design": [
+      3.7742499227174755,
+      0.6277495087088525,
+      14.678014179744567
+    ],
+    "score": 0.9838674308390892,
+    "mean_cf": 1.501116034632242,
+    "min_cf": 1.4460958579810719,
+    "compactness": 0.35959935832085765,
+    "max_wall_angle_deg": 26.560964071739935,
+    "min_exit_to_ambient": 1.1782324509605093,
+    "feasible": true,
+    "evaluations": 169
+  },
+  "sensitivity": {
+    "1.17": {
+      "score": 0.9939586081121469,
+      "mean_cf": 1.5127181460003563,
+      "min_cf": 1.458646920475023,
+      "compactness": 0.35454225028249364,
+      "max_wall_angle_deg": 30.20493213605963,
+      "min_exit_to_ambient": 1.3266002628481908,
+      "feasible": true
+    },
+    "1.22": {
+      "score": 0.9844423409755184,
+      "mean_cf": 1.499682163621413,
+      "min_cf": 1.4456109380960798,
+      "compactness": 0.35454225028249364,
+      "max_wall_angle_deg": 30.20493213605963,
+      "min_exit_to_ambient": 1.2079622019756273,
+      "feasible": true
+    },
+    "1.27": {
+      "score": 0.9758976820956321,
+      "mean_cf": 1.4879771514571853,
+      "min_cf": 1.433905925931852,
+      "compactness": 0.35454225028249364,
+      "max_wall_angle_deg": 30.20493213605963,
+      "min_exit_to_ambient": 1.101215567436171,
+      "feasible": true
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "accepted": true,
+      "design": [
+        3.15188931,
+        0.57091601,
+        15.05839948
+      ],
+      "score": 0.9828810109919546,
+      "cases_seen": 73,
+      "proposal_mean_abs_error": 0.011608524644853084,
+      "cad": {
+        "exit_diameter_mm": 355.0712215880076,
+        "throat_diameter_mm": 200.0,
+        "bell_length_mm": 165.20416107917322,
+        "volume_mm3": 1295072.8156849104,
+        "topology": "one valid closed solid; fully constrained native sketch",
+        "sha256": "a938c5a60b47d21670f128b84ea0a3558861129d78356916d643a43774ec770e"
+      }
+    },
+    {
+      "cycle": 2,
+      "accepted": true,
+      "design": [
+        4.19269015,
+        0.55,
+        13.69360199
+      ],
+      "score": 0.9829387505015197,
+      "cases_seen": 97,
+      "proposal_mean_abs_error": 0.003322966220912676,
+      "cad": {
+        "exit_diameter_mm": 409.521191148883,
+        "throat_diameter_mm": 200.0,
+        "bell_length_mm": 215.03452592324507,
+        "volume_mm3": 1645952.340783279,
+        "topology": "one valid closed solid; fully constrained native sketch",
+        "sha256": "93839c37d89496900e0b913a4ee04475331713095f765553bcd394a255449dee"
+      }
+    },
+    {
+      "cycle": 3,
+      "accepted": true,
+      "design": [
+        3.48022445,
+        0.55301479,
+        12.73649332
+      ],
+      "score": 0.9844000434864372,
+      "cases_seen": 121,
+      "proposal_mean_abs_error": 0.0018911461803359706,
+      "cad": {
+        "exit_diameter_mm": 373.1071937124772,
+        "throat_diameter_mm": 200.0,
+        "bell_length_mm": 178.6361763396672,
+        "volume_mm3": 1393947.9562762738,
+        "topology": "one valid closed solid; fully constrained native sketch",
+        "sha256": "0822fe1f8febd20a7301a4fc5313890c29f2139f965919c69a5432d6dbc7cf2f"
+      }
+    },
+    {
+      "cycle": 4,
+      "accepted": true,
+      "design": [
+        3.70915419,
+        0.55951689,
+        11.51825449
+      ],
+      "score": 0.9844423409755184,
+      "cases_seen": 145,
+      "proposal_mean_abs_error": 0.0031324086203134032,
+      "cad": {
+        "exit_diameter_mm": 385.1832909148578,
+        "throat_diameter_mm": 200.0,
+        "bell_length_mm": 193.34482420446304,
+        "volume_mm3": 1491648.5779373534,
+        "topology": "one valid closed solid; fully constrained native sketch",
+        "sha256": "b48f6c9bc82f09d987f6cf40f0d1bccea88e3ce3450bafec84d4a177a75cb8ba"
+      }
+    },
+    {
+      "cycle": 5,
+      "accepted": false,
+      "design": [
+        3.70915419,
+        0.55951689,
+        11.51825449
+      ],
+      "score": 0.9844423409755184,
+      "cases_seen": 169,
+      "proposal_mean_abs_error": 0.0021453862703728144,
+      "cad": {
+        "exit_diameter_mm": 385.1832909148578,
+        "throat_diameter_mm": 200.0,
+        "bell_length_mm": 193.34482420446304,
+        "volume_mm3": 1491648.5779373534,
+        "topology": "one valid closed solid; fully constrained native sketch",
+        "sha256": "b48f6c9bc82f09d987f6cf40f0d1bccea88e3ce3450bafec84d4a177a75cb8ba"
+      }
+    }
+  ],
+  "observed_pareto_frontier": [
+    {
+      "design": [
+        6.0,
+        0.73,
+        11.0
+      ],
+      "score": 0.9615529691576887,
+      "mean_cf": 1.520097090947853,
+      "min_cf": 1.4326304242811865,
+      "compactness": 0.46111817494164403,
+      "max_wall_angle_deg": 23.60153407379637,
+      "min_exit_to_ambient": 0.6151758360590953,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.80906526,
+        0.6783103,
+        9.3371082
+      ],
+      "score": 0.9769461984190871,
+      "mean_cf": 1.5158031849554319,
+      "min_cf": 1.4456977002763207,
+      "compactness": 0.40985794716673396,
+      "max_wall_angle_deg": 25.692132177302685,
+      "min_exit_to_ambient": 0.8363276594722856,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.57701484,
+        0.79714424,
+        12.86248452
+      ],
+      "score": 0.9827540045674524,
+      "mean_cf": 1.4965328902295483,
+      "min_cf": 1.4443879627842149,
+      "compactness": 0.3542069440365839,
+      "max_wall_angle_deg": 21.260672036255738,
+      "min_exit_to_ambient": 1.2725758019126139,
+      "feasible": true
+    },
+    {
+      "design": [
+        6.05939536,
+        0.62837313,
+        11.6652681
+      ],
+      "score": 0.9617144757056305,
+      "mean_cf": 1.5200711339043012,
+      "min_cf": 1.4317386148785232,
+      "compactness": 0.4595839700279603,
+      "max_wall_angle_deg": 27.11653366210521,
+      "min_exit_to_ambient": 0.6068885179616305,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.49598264,
+        0.64912404,
+        15.78407503
+      ],
+      "score": 0.9694705777082973,
+      "mean_cf": 1.519492931328958,
+      "min_cf": 1.4393737177325134,
+      "compactness": 0.43750768329926704,
+      "max_wall_angle_deg": 25.517409734610045,
+      "min_exit_to_ambient": 0.6944452674586051,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.86184314,
+        0.74288887,
+        11.51457988
+      ],
+      "score": 0.9827534680474044,
+      "mean_cf": 1.5029306889583867,
+      "min_cf": 1.4466335978508311,
+      "compactness": 0.3673545196043626,
+      "max_wall_angle_deg": 23.09429205873819,
+      "min_exit_to_ambient": 1.1402215416423525,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.26251058,
+        0.81975421,
+        8.67792354
+      ],
+      "score": 0.9706627110294147,
+      "mean_cf": 1.5186522569071936,
+      "min_cf": 1.441936547118749,
+      "compactness": 0.4342229439628019,
+      "max_wall_angle_deg": 21.50167324100275,
+      "min_exit_to_ambient": 0.7375641143764093,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.95990696,
+        0.85420185,
+        19.25566025
+      ],
+      "score": 0.9612767344582781,
+      "mean_cf": 1.520103769035106,
+      "min_cf": 1.433221569795995,
+      "compactness": 0.4627437894177384,
+      "max_wall_angle_deg": 19.57006619652002,
+      "min_exit_to_ambient": 0.620884176235715,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.39330947,
+        0.79202865,
+        17.51022149
+      ],
+      "score": 0.9797665004425273,
+      "mean_cf": 1.5114941584539394,
+      "min_cf": 1.4474494692912727,
+      "compactness": 0.3938228487219578,
+      "max_wall_angle_deg": 20.747048930511948,
+      "min_exit_to_ambient": 0.9496059547681044,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.35079509,
+        0.70147649,
+        16.37548252
+      ],
+      "score": 0.980749394923631,
+      "mean_cf": 1.5109463723452876,
+      "min_cf": 1.4475214483666208,
+      "compactness": 0.3893212126451446,
+      "max_wall_angle_deg": 23.542097873308553,
+      "min_exit_to_ambient": 0.9627242654668784,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.05649169,
+        0.83352141,
+        10.57321254
+      ],
+      "score": 0.973020686269551,
+      "mean_cf": 1.5175710469058568,
+      "min_cf": 1.4438586347138567,
+      "compactness": 0.42556972844401664,
+      "max_wall_angle_deg": 20.750723188912428,
+      "min_exit_to_ambient": 0.7797257327826908,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.07781783,
+        0.56956276,
+        17.91364578
+      ],
+      "score": 0.9823546996421829,
+      "mean_cf": 1.481205282619492,
+      "min_cf": 1.4363375382532697,
+      "compactness": 0.3215217247820971,
+      "max_wall_angle_deg": 28.537376327850424,
+      "min_exit_to_ambient": 1.5830031402215876,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.15188931,
+        0.57091601,
+        15.05839948
+      ],
+      "score": 0.9828810109919546,
+      "mean_cf": 1.4838737630370005,
+      "min_cf": 1.4379262210956671,
+      "compactness": 0.32570740629961403,
+      "max_wall_angle_deg": 28.984466656666186,
+      "min_exit_to_ambient": 1.5288478813962803,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.7747221,
+        0.71438071,
+        9.81063061
+      ],
+      "score": 0.9649239145467275,
+      "mean_cf": 1.520016675509826,
+      "min_cf": 1.4358340600076038,
+      "compactness": 0.45169982366609474,
+      "max_wall_angle_deg": 24.35183965540167,
+      "min_exit_to_ambient": 0.6485142513345641,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.03342886,
+        0.61666601,
+        7.48771845
+      ],
+      "score": 0.9815520091833122,
+      "mean_cf": 1.4795302262568115,
+      "min_cf": 1.4353095744310338,
+      "compactness": 0.3206128888562973,
+      "max_wall_angle_deg": 28.451176651572393,
+      "min_exit_to_ambient": 1.6171129779417268,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.22642446,
+        0.60899709,
+        17.4465137
+      ],
+      "score": 0.9823074339654349,
+      "mean_cf": 1.509216752323367,
+      "min_cf": 1.4476048757509228,
+      "compactness": 0.38068736502245637,
+      "max_wall_angle_deg": 26.852561811204726,
+      "min_exit_to_ambient": 1.0030069831748816,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.19269015,
+        0.55,
+        13.69360199
+      ],
+      "score": 0.9829387505015197,
+      "mean_cf": 1.5087136393085847,
+      "min_cf": 1.447593534010807,
+      "compactness": 0.37748065838276734,
+      "max_wall_angle_deg": 30.251198709476547,
+      "min_exit_to_ambient": 1.014451452443394,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.59558702,
+        0.55,
+        14.17665846
+      ],
+      "score": 0.9691058252509323,
+      "mean_cf": 1.5197371341607244,
+      "min_cf": 1.4381659100469466,
+      "compactness": 0.4380668599099137,
+      "max_wall_angle_deg": 30.163136886184926,
+      "min_exit_to_ambient": 0.6773873376510328,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.0,
+        0.55,
+        17.02325688
+      ],
+      "score": 0.9817769547666378,
+      "mean_cf": 1.478229560756012,
+      "min_cf": 1.4344962274226787,
+      "compactness": 0.3167504614268556,
+      "max_wall_angle_deg": 29.64338456608867,
+      "min_exit_to_ambient": 1.6436721402107113,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.70178099,
+        0.56267797,
+        13.93995678
+      ],
+      "score": 0.9790833395313364,
+      "mean_cf": 1.514861928208398,
+      "min_cf": 1.4463204097763978,
+      "compactness": 0.400961696607978,
+      "max_wall_angle_deg": 29.586153420962336,
+      "min_exit_to_ambient": 0.8631823449416567,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.14337758,
+        0.55083958,
+        12.12393129
+      ],
+      "score": 0.9829344968239886,
+      "mean_cf": 1.4835749329564074,
+      "min_cf": 1.4377514731235186,
+      "compactness": 0.32482544473818076,
+      "max_wall_angle_deg": 30.512699373030856,
+      "min_exit_to_ambient": 1.534902882788299,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.82340286,
+        0.56691917,
+        16.23585272
+      ],
+      "score": 0.9842660736352765,
+      "mean_cf": 1.5021501322055628,
+      "min_cf": 1.4464134149575627,
+      "compactness": 0.3602022563623128,
+      "max_wall_angle_deg": 28.956155489933334,
+      "min_exit_to_ambient": 1.1566311769821127,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.14292405,
+        0.55,
+        13.37558191
+      ],
+      "score": 0.9831980392913531,
+      "mean_cf": 1.5079438550302782,
+      "min_cf": 1.447549228879167,
+      "compactness": 0.3751645400738888,
+      "max_wall_angle_deg": 30.309904835187996,
+      "min_exit_to_ambient": 1.0317628789373336,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.53779616,
+        0.55,
+        14.67120922
+      ],
+      "score": 0.9698736306808933,
+      "mean_cf": 1.5196034426142213,
+      "min_cf": 1.4388746808151103,
+      "compactness": 0.43570413608047476,
+      "max_wall_angle_deg": 30.072425761705794,
+      "min_exit_to_ambient": 0.68719267179587,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.48022445,
+        0.55301479,
+        12.73649332
+      ],
+      "score": 0.9844000434864372,
+      "mean_cf": 1.4940087584709283,
+      "min_cf": 1.4432748198220393,
+      "compactness": 0.3426969880079275,
+      "max_wall_angle_deg": 30.285439894898495,
+      "min_exit_to_ambient": 1.323907278898631,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.37392198,
+        0.5616169,
+        12.7563976
+      ],
+      "score": 0.9718048287121259,
+      "mean_cf": 1.5191019167500421,
+      "min_cf": 1.4407620763304865,
+      "compactness": 0.4295844948226848,
+      "max_wall_angle_deg": 29.860571882954083,
+      "min_exit_to_ambient": 0.7164131830867241,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.34691817,
+        0.81921698,
+        11.68795806
+      ],
+      "score": 0.9697160085751366,
+      "mean_cf": 1.5190012425540975,
+      "min_cf": 1.4410550576758752,
+      "compactness": 0.4374423280453134,
+      "max_wall_angle_deg": 20.8964859882229,
+      "min_exit_to_ambient": 0.7214402102541222,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.30012765,
+        0.57062546,
+        13.82942929
+      ],
+      "score": 0.9821266525768652,
+      "mean_cf": 1.5102650292340307,
+      "min_cf": 1.447578723936253,
+      "compactness": 0.3831167271613979,
+      "max_wall_angle_deg": 29.228219349508457,
+      "min_exit_to_ambient": 0.9787831099105421,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.0204422,
+        0.58261325,
+        14.41815851
+      ],
+      "score": 0.9757381806468961,
+      "mean_cf": 1.5173466156650592,
+      "min_cf": 1.4441597249272815,
+      "compactness": 0.415423660331101,
+      "max_wall_angle_deg": 28.561132312714484,
+      "min_exit_to_ambient": 0.7875441904340682,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.70915419,
+        0.55951689,
+        11.51825449
+      ],
+      "score": 0.9844423409755184,
+      "mean_cf": 1.499682163621413,
+      "min_cf": 1.4456109380960798,
+      "compactness": 0.35454225028249364,
+      "max_wall_angle_deg": 30.20493213605963,
+      "min_exit_to_ambient": 1.2079622019756273,
+      "feasible": true
+    },
+    {
+      "design": [
+        5.08229161,
+        0.66085351,
+        8.10053723
+      ],
+      "score": 0.9742008465272958,
+      "mean_cf": 1.5177250362073984,
+      "min_cf": 1.443636518514954,
+      "compactness": 0.4212390004709075,
+      "max_wall_angle_deg": 26.58404596540682,
+      "min_exit_to_ambient": 0.774214225267356,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.82387911,
+        0.55,
+        9.42927708
+      ],
+      "score": 0.9779819097538335,
+      "mean_cf": 1.5159245194696185,
+      "min_cf": 1.4456030817771741,
+      "compactness": 0.4061340788223259,
+      "max_wall_angle_deg": 31.06975994514683,
+      "min_exit_to_ambient": 0.8327357325341517,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.20429472,
+        0.60870892,
+        9.69286981
+      ],
+      "score": 0.9823179618355784,
+      "mean_cf": 1.5088883928978467,
+      "min_cf": 1.4475991187574022,
+      "compactness": 0.380083188747888,
+      "max_wall_angle_deg": 28.334087788923796,
+      "min_exit_to_ambient": 1.0104885718202146,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.17891003,
+        0.56422414,
+        13.45718331
+      ],
+      "score": 0.9828898744684554,
+      "mean_cf": 1.5085038095207906,
+      "min_cf": 1.4475845877501239,
+      "compactness": 0.3772952466801541,
+      "max_wall_angle_deg": 29.600894620091278,
+      "min_exit_to_ambient": 1.019193159781631,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.88462325,
+        0.56507111,
+        13.71836844
+      ],
+      "score": 0.9773081394258863,
+      "mean_cf": 1.5164008209601212,
+      "min_cf": 1.4451938686934545,
+      "compactness": 0.4090317880111192,
+      "max_wall_angle_deg": 29.51230637671218,
+      "min_exit_to_ambient": 0.818288801738021,
+      "feasible": true
+    },
+    {
+      "design": [
+        3.42972225,
+        0.55523501,
+        11.10987811
+      ],
+      "score": 0.9842523680240277,
+      "mean_cf": 1.4926137538908908,
+      "min_cf": 1.4426160250908908,
+      "compactness": 0.34020846496415746,
+      "max_wall_angle_deg": 30.492309401888168,
+      "min_exit_to_ambient": 1.3521691605319273,
+      "feasible": true
+    },
+    {
+      "design": [
+        4.86253156,
+        0.59770833,
+        12.53790437
+      ],
+      "score": 0.9772077944450768,
+      "mean_cf": 1.516231511493266,
+      "min_cf": 1.445346606974155,
+      "compactness": 0.40926772120313937,
+      "max_wall_angle_deg": 28.239255337796575,
+      "min_exit_to_ambient": 0.8234911872401934,
+      "feasible": true
+    }
+  ],
+  "phase": "Earth Landing",
+  "seed": 20261115,
+  "evaluator": "calorically perfect 1D attached flow, gamma=1.22"
+}

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# NOZZLES | Preserve-first cleanup; archives the generated case folder instead of deleting it.
+set -euo pipefail
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+if [[ $# -ne 2 || $1 != --archive ]]; then
+    printf '%s\n' 'Usage: ./Allclean --archive CASE'
+    printf '%s\n' 'Moves that case into retained-results, then restores pristine inputs. Nothing is deleted.'
+    exit 2
+fi
+name=$2
+[[ $name =~ ^(nasa|bell)-(coarse|medium|fine)(-angle2p5|-co015|-second)?$ ]] || exit 2
+case_dir=$root/cases/$name
+[[ -f "$case_dir/.nozzles-axisymmetric-case" && ! -f "$case_dir/.operator.lock" ]] || {
+    printf '%s\n' 'Case missing or locked; no changes made.' >&2; exit 2;
+}
+[[ -d "$root/pristine/$name" ]] || { printf '%s\n' 'Missing pristine inputs; no changes made.' >&2; exit 2; }
+destination=$root/retained-results/$name-$(date -u +%Y%m%dT%H%M%S)-$$
+mkdir -p "$root/retained-results"
+mv "$case_dir" "$destination"
+cp -R "$root/pristine/$name" "$case_dir"
+printf 'Retained complete case: %s\nRestored inputs: %s\n' "$destination" "$case_dir"

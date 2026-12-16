@@ -1,0 +1,21 @@
+{
+  "status": "PENDING_OPERATOR_RUNS",
+  "solver": "rhoCentralFoam",
+  "OpenFOAM_version": "OpenCFD v2412",
+  "numerical_verification": [
+    "NASA CDV analytical benchmark",
+    "three systematically refined bell meshes",
+    "5 vs 2.5 degree wedge angle",
+    "maxCo 0.3 vs 0.15",
+    "first-order vs limited vanLeer reconstruction",
+    "native inlet and oriented-exit phi with sampled storage"
+  ],
+  "physical_validation": "No experimental rocket-nozzle validation is claimed",
+  "excluded_physics": [
+    "azimuthal asymmetry",
+    "side loads",
+    "tri-lobed and elliptical geometry",
+    "reacting flow",
+    "validated wall heat flux"
+  ]
+}

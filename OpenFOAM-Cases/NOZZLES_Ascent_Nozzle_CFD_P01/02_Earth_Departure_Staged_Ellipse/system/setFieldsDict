@@ -1,0 +1,29 @@
+// NOZZLES | P01 | OpenCFD OpenFOAM v2412
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      setFieldsDict;
+}
+
+#include "operatingPoint"
+
+defaultFieldValues
+(
+    volScalarFieldValue p $pAmbient
+    volScalarFieldValue T $tAmbient
+    volVectorFieldValue U (0 0 0)
+);
+regions
+(
+    zoneToCell
+    {
+        zone nozzlePassage;
+        fieldValues
+        (
+            volScalarFieldValue p $pTotal
+            volScalarFieldValue T $tTotal
+        );
+    }
+);

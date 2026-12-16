@@ -1,0 +1,39 @@
+// NOZZLES | P01 | OpenCFD OpenFOAM v2412
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+
+fluxScheme Kurganov;
+ddtSchemes
+{
+    default Euler;
+}
+gradSchemes
+{
+    default Gauss linear;
+}
+divSchemes
+{
+    default none;
+    div(tauMC) Gauss linear;
+}
+laplacianSchemes
+{
+    default Gauss linear limited 0.5;
+}
+interpolationSchemes
+{
+    default linear;
+    // NOZZLES | First-order reconstruction for the initial stability retry.
+    reconstruct(rho) upwind;
+    reconstruct(U) upwind;
+    reconstruct(T) upwind;
+}
+snGradSchemes
+{
+    default limited 0.5;
+}

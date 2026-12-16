@@ -1,0 +1,196 @@
+"""NOZZLES | Native lofts for the staged ellipse and two controls."""
+import os
+from math import isclose, pi
+from pathlib import Path
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+
+ROOT = Path(os.environ.get("NOZZLES_ELLIPSE_DIR", str(Path(__file__).resolve().parent)))
+MODEL = ROOT / "NOZZLES Staged Ellipse Nozzle.FCStd"
+
+INPUTS = (
+    ("ThroatRadius", "Common throat radius", "12.14675266 mm"),
+    ("ExitWidth", "Internal width available in vehicle", "90 mm"),
+    ("ExitHeight", "Illustrative internal height available", "160 mm"),
+    ("Length", "Common throat-to-exit length", "95 mm"),
+    ("ContractionLength", "Upstream converging length", "30 mm"),
+    ("InletFactor", "Inlet-to-throat radius factor", "1.45"),
+    ("DisplayWall", "Illustrative radial envelope", "2.5 mm"),
+)
+STATIONS = (
+    (-1, 0, 0), (-.60, 0, 0), (-.27, 0, 0), (0, 0, 0),
+    (.09, .05, .029), (.22, .23, .13), (.41, .50, .33),
+    (.61, .74, .58), (.81, .92, .82), (1, 1, 1),
+)
+FAMILIES = (
+    ("Challenger", "Staged ellipse | width then height", (0.31, .57, .72)),
+    ("WidthControl", "Control | same internal width", (.53, .59, .62)),
+    ("AreaControl", "Control | same exit area", (.62, .56, .43)),
+)
+
+
+def spreadsheet(doc):
+    sheet = doc.addObject("Spreadsheet::Sheet", "Inputs")
+    sheet.Label = "Design Inputs | millimeters"
+    sheet.set("A1", "NOZZLES | STAGED ELLIPSE NOZZLE")
+    sheet.set("A2", "Blue cells control the inlet, exit, length and expansion schedule.")
+    sheet.mergeCells("A1:F1")
+    sheet.mergeCells("A2:F2")
+    sheet.setColumnWidth("A", 285)
+    for col in "BCDEF":
+        sheet.setColumnWidth(col, 98)
+    sheet.setBackground("A1:F1", (.08, .19, .26))
+    sheet.setForeground("A1:F1", (1., 1., 1.))
+    sheet.setStyle("A1:F1", "bold", "add")
+    for row, (alias, label, value) in enumerate(INPUTS, 4):
+        sheet.set(f"A{row}", label)
+        sheet.set(f"B{row}", value)
+        sheet.setAlias(f"B{row}", alias)
+    sheet.setBackground("B4:B10", (.72, .88, .95))
+    for col, label in zip("ABCDEF", ("Station", "Axial fraction", "Width fraction", "Height fraction", "Half width", "Half height")):
+        sheet.set(f"{col}13", label)
+    sheet.setBackground("B14:D23", (.72, .88, .95))
+    for i, (axial, width, height) in enumerate(STATIONS):
+        row = 14 + i
+        sheet.set(f"A{row}", "Throat" if axial == 0 else "Exit" if axial == 1 else f"Section {i+1}")
+        for col, stem, value in zip("BCD", ("Axial", "Width", "Height"), (axial, width, height)):
+            sheet.set(f"{col}{row}", str(value))
+            sheet.setAlias(f"{col}{row}", f"{stem}{i}")
+        if axial < 0:
+            formula = f"=ThroatRadius*(1 + (InletFactor - 1)*Axial{i}^2)"
+            forms = (formula, formula)
+        else:
+            forms = (f"=ThroatRadius + Width{i}*(ExitWidth/2 - ThroatRadius)",
+                     f"=ThroatRadius + Height{i}*(ExitHeight/2 - ThroatRadius)")
+        for col, stem, formula in zip("EF", ("HalfWidth", "HalfHeight"), forms):
+            sheet.set(f"{col}{row}", formula)
+            sheet.setAlias(f"{col}{row}", f"{stem}{i}")
+    sheet.set("A25", "Station 4 is the throat. Preserve monotonic flow area downstream.")
+    sheet.mergeCells("A25:F25")
+    return sheet
+
+
+def section(doc, group, name, station, family, outside):
+    idx, axial = station
+    result = doc.addObject("Part::Ellipse", name)
+    group.addObject(result)
+    result.Label = f"{'Outer' if outside else 'Flow'} section {idx+1}"
+    minor = f"Inputs.HalfWidth{idx}"
+    major = f"Inputs.HalfHeight{idx}"
+    if family == "WidthControl":
+        major = minor
+    elif family == "AreaControl":
+        major = minor = f"sqrt(Inputs.HalfWidth{idx} * Inputs.HalfHeight{idx})"
+    offset = " + Inputs.DisplayWall" if outside else ""
+    result.setExpression("MajorRadius", major+offset)
+    result.setExpression("MinorRadius", minor+offset)
+    result.Placement = App.Placement(App.Vector(), App.Rotation(App.Vector(0, 0, 1), 90))
+    result.setExpression("Placement.Base.z", f"Inputs.Axial{idx} * Inputs.{'ContractionLength' if axial < 0 else 'Length'}")
+    return result
+
+
+def build_family(doc, family, label, color):
+    group = doc.addObject("App::Part", family)
+    group.Label = label
+    profiles = (
+        [section(doc, group, f"{family}{kind}{i+1}", (i, axial), family, outside)
+         for i, (axial, _, _) in enumerate(STATIONS)]
+        for kind, outside in (("Outer", True), ("Inner", False))
+    )
+    lofts = []
+    for stations, side in zip(profiles, ("Envelope", "FlowVolume")):
+        loft = doc.addObject("Part::Loft", family + side)
+        group.addObject(loft)
+        loft.Label = "Outer loft" if side == "Envelope" else "Flow-volume loft"
+        loft.Sections = stations
+        loft.Solid = True
+        # Linear transitions between ordered section edges suppress spline
+        # overshoot that otherwise creates a smaller throat between stations.
+        loft.Ruled = True
+        lofts.append(loft)
+        for profile in stations:
+            profile.Visibility = False
+    result = doc.addObject("Part::Cut", family + "Wall")
+    group.addObject(result)
+    result.Label = "Nozzle wall | native Part Cut"
+    result.Base, result.Tool = lofts
+    result.Refine = True
+    result.ViewObject.ShapeColor = color
+    result.ViewObject.LineColor = (.12, .22, .29)
+    result.ViewObject.DisplayMode = "Flat Lines"
+    result.ViewObject.Deviation = .10
+    result.ViewObject.AngularDeflection = 8
+    for loft in lofts:
+        loft.Visibility = False
+    result.Visibility = True
+    group.Visibility = family == "Challenger"
+
+
+def is_solid(shape):
+    return not shape.isNull() and len(shape.Solids) == 1 and shape.isValid() and shape.Volume > 0
+
+
+def check(doc):
+    for name, _, _ in FAMILIES:
+        wall = doc.getObject(name+"Wall")
+        assert is_solid(wall.Shape), name
+        assert is_solid(wall.Tool.Shape), name
+        assert isclose(wall.Shape.Volume + wall.Tool.Shape.Volume,
+                       wall.Base.Shape.Volume, rel_tol=1e-5), name
+        throat = doc.getObject(name+"Inner4")
+        assert isclose(throat.MajorRadius.Value, doc.Inputs.ThroatRadius.Value, rel_tol=1e-8)
+        assert isclose(throat.MinorRadius.Value, doc.Inputs.ThroatRadius.Value, rel_tol=1e-8)
+    ellipse, circle = (doc.getObject(name+"Inner10") for name in ("Challenger", "AreaControl"))
+    assert isclose(ellipse.MajorRadius.Value*ellipse.MinorRadius.Value,
+                   circle.MajorRadius.Value**2, rel_tol=1e-8)
+    assert isclose(ellipse.MinorRadius.Value, doc.WidthControlInner10.MinorRadius.Value, rel_tol=1e-8)
+
+
+def view_preset(view, angle):
+    view.setCameraOrientation(App.Rotation(App.Vector(1, 0, 0), angle).Q)
+    view.fitAll()
+
+
+def build():
+    if MODEL.exists():
+        raise FileExistsError(f"Use a clean output folder to build another {MODEL.name}")
+    doc = App.newDocument("NOZZLESStagedEllipse")
+    doc.Label = "NOZZLES | Staged ellipse nozzle"
+    doc.Company = "NOZZLES"
+    doc.Comment = "Earth departure concept at nominal 1:10 scale. See the NOZZLES review for the vehicle envelope assumption."
+    brand = doc.addObject("App::FeaturePython", "NOZZLES")
+    brand.Label = "NOZZLES | Concept study"
+    spreadsheet(doc)
+    doc.recompute()
+    for family, label, color in FAMILIES:
+        build_family(doc, family, label, color)
+    doc.recompute()
+    check(doc)
+    view_preset(Gui.activeDocument().activeView(), 38)
+    doc.saveAs(str(MODEL))
+    App.closeDocument(doc.Name)
+    doc = App.openDocument(str(MODEL))
+    check(doc)
+    assert doc.Challenger.Visibility and doc.ChallengerWall.Visibility
+    assert not doc.WidthControl.Visibility and not doc.AreaControl.Visibility
+    view = Gui.activeDocument().activeView()
+    if os.environ.get("NOZZLES_ELLIPSE_VERIFY_DIR"):
+        verify = Path(os.environ["NOZZLES_ELLIPSE_VERIFY_DIR"])
+        view.saveImage(str(verify/"angled.png"), 1200, 820, "Current")
+        for family, _, _ in FAMILIES:
+            for name, _, _ in FAMILIES:
+                doc.getObject(name).Visibility = name == family
+            view_preset(view, 0)
+            view.saveImage(str(verify/f"{family}.png"), 950, 850, "Current")
+        before = doc.ChallengerWall.Shape.Volume
+        doc.Inputs.set("B5", "93 mm")
+        doc.recompute()
+        check(doc)
+        assert not isclose(doc.ChallengerWall.Shape.Volume, before, rel_tol=1e-5)
+    App.closeDocument(doc.Name)
+    print("NOZZLES | Three native nozzle solids reopened and checked.", flush=True)
+
+
+build()

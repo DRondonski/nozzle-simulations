@@ -1,0 +1,37 @@
+// NOZZLES | Converted directly from the verified Gmsh tetrahedra.
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class polyBoundaryMesh;
+    location "constant/polyMesh";
+    object boundary;
+}
+
+4
+(
+    inlet
+    {
+        type patch;
+        nFaces 391;
+        startFace 2295262;
+    }
+    nozzleWall
+    {
+        type wall;
+        nFaces 19162;
+        startFace 2295653;
+    }
+    farfield
+    {
+        type patch;
+        nFaces 13471;
+        startFace 2314815;
+    }
+    downstream
+    {
+        type patch;
+        nFaces 780;
+        startFace 2328286;
+    }
+)

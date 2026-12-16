@@ -1,0 +1,14 @@
+// NOZZLES | Axisymmetric verification P02 | OpenCFD v2412
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+
+dimensions [0 0 0 1 0 0 0];
+internalField uniform 55.555555555556;
+boundaryField
+{
+    inlet { type totalTemperature; psi thermo:psi; gamma 1.4; T0 uniform 55.555555555556; value uniform 55.555555555556; }
+    nozzleWall { type zeroGradient; }
+    downstream { type inletOutlet; inletValue uniform 55.555555555556; value uniform 55.555555555556; }
+    wedgeMinus { type wedge; }
+    wedgePlus { type wedge; }
+    defaultFaces { type empty; }
+}

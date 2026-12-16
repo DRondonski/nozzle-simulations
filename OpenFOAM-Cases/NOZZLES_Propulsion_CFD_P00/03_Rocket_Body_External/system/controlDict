@@ -1,0 +1,94 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    location "system";
+    object controlDict;
+}
+
+application simpleFoam;
+startFrom startTime;
+startTime 0;
+stopAt endTime;
+endTime 1500;
+deltaT 1;
+writeControl timeStep;
+writeInterval 250;
+purgeWrite 0;
+writeFormat ascii;
+writePrecision 9;
+writeCompression off;
+timeFormat general;
+timePrecision 9;
+runTimeModifiable false;
+
+functions
+{
+
+    freestreamIn_sum
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name freestreamIn;
+        operation sum;
+        fields (phi);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    freestreamIn_areaAverage
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name freestreamIn;
+        operation areaAverage;
+        fields (p U);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    freestreamOut_sum
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name freestreamOut;
+        operation sum;
+        fields (phi);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    freestreamOut_areaAverage
+    {
+        type surfaceFieldValue;
+        libs (fieldFunctionObjects);
+        regionType patch;
+        name freestreamOut;
+        operation areaAverage;
+        fields (p U);
+        writeFields false;
+        writeControl writeTime;
+    }
+
+    bodyLoads
+    {
+        type forceCoeffs;
+        libs (forces);
+        patches (body);
+        rho rhoInf;
+        rhoInf 1.2;
+        CofR (0.025 0 0);
+        liftDir (0 1 0);
+        dragDir (1 0 0);
+        pitchAxis (0 0 1);
+        magUInf 0.05;
+        lRef 0.05;
+        Aref 0.0001;
+        writeControl writeTime;
+    }
+
+}

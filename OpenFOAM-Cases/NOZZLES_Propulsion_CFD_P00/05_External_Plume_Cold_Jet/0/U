@@ -1,0 +1,35 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volVectorField;
+    location "0";
+    object U;
+}
+
+dimensions [0 1 -1 0 0 0 0];
+internalField uniform (0 0 0);
+boundaryField
+{
+    jetIn
+    {
+        type fixedValue;
+        value uniform (500 0 0);
+    }
+    farOutlet
+    {
+        type inletOutlet;
+        inletValue uniform (0 0 0);
+        value uniform (0 0 0);
+    }
+    ambient
+    {
+        type inletOutlet;
+        inletValue uniform (0 0 0);
+        value uniform (0 0 0);
+    }
+    spanwise
+    {
+        type empty;
+    }
+}

@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# NOZZLES | Operator-only OpenFOAM launcher. The author does not execute this file.
+set -euo pipefail
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+usage() {
+    printf '%s\n' 'Usage: ./Allrun [--mesh-only|--solve|--resume] CASE'
+    printf '%s\n' 'Start with: ./Allrun --mesh-only nasa-medium'
+    printf '%s\n' 'Cases: nasa-coarse nasa-medium nasa-fine bell-coarse bell-medium bell-fine'
+    printf '%s\n' 'Controls: bell-medium-angle2p5 bell-medium-co015 bell-medium-second'
+}
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then usage; exit 0; fi
+if [[ $# -ne 2 ]]; then usage; exit 2; fi
+mode=$1
+case "$mode" in --mesh-only|--solve|--resume) ;; *) usage; exit 2;; esac
+name=$2
+[[ $name =~ ^(nasa|bell)-(coarse|medium|fine)(-angle2p5|-co015|-second)?$ ]] || { usage; exit 2; }
+case_dir=$root/cases/$name
+[[ -f "$case_dir/.nozzles-axisymmetric-case" ]] || { printf 'Unknown case: %s\n' "$name" >&2; exit 2; }
+version=${WM_PROJECT_VERSION:-}
+[[ ${version#v} == 2412* ]] || { printf '%s\n' 'Source your OpenCFD OpenFOAM v2412 environment first.' >&2; exit 2; }
+for utility in blockMesh topoSet checkMesh python3; do
+    command -v "$utility" >/dev/null || { printf 'Missing command: %s\n' "$utility" >&2; exit 2; }
+done
+if [[ $mode != --mesh-only ]]; then
+    for utility in setFields rhoCentralFoam; do
+        command -v "$utility" >/dev/null || { printf 'Missing command: %s\n' "$utility" >&2; exit 2; }
+    done
+fi
+cd "$case_dir"
+has_saved_time=$(python3 - <<'PY'
+from pathlib import Path
+import math
+found=False
+for path in Path('.').iterdir():
+    if not path.is_dir(): continue
+    try: value=float(path.name)
+    except ValueError: continue
+    found |= math.isfinite(value) and value>0
+print('yes' if found else 'no')
+PY
+)
+if [[ $mode != --resume && $has_saved_time == yes ]]; then
+    printf '%s\n' 'Saved positive times already exist. Preserve them; use --resume rather than reinitializing.' >&2; exit 2
+fi
+if [[ $mode == --resume && $has_saved_time != yes ]]; then
+    printf '%s\n' 'There is no saved checkpoint to resume. Preserve the failed run before preparing fresh inputs.' >&2; exit 2
+fi
+if [[ -f .operator.lock ]]; then
+    printf '%s\n' 'This case has an operator lock. Confirm no earlier job is active before removing that lock.' >&2
+    exit 2
+fi
+if [[ $mode != --resume && -f log.rhoCentralFoam ]]; then
+    printf '%s\n' 'Solver output already exists. Preserve it; use --resume to continue, or another case directory.' >&2
+    exit 2
+fi
+if [[ $mode == --resume && ! -f log.rhoCentralFoam ]]; then
+    printf '%s\n' 'No solver history to resume. Use --solve for the first run.' >&2
+    exit 2
+fi
+printf '%s\n' "$$" > .operator.lock
+stage=PREPARING
+state=RUNNING
+status() {
+    local code=$?
+    trap - EXIT
+    [[ $code -eq 0 ]] || state=FAILED_OR_INTERRUPTED
+    printf 'NOZZLES\nState: %s\nLast stage: %s\nExit code: %s\nCase: %s\n' "$state" "$stage" "$code" "$case_dir" > RUN_STATUS.txt
+    rm -f .operator.lock
+    printf '\nState: %s\nCase: %s\nReport: %s/RUN_STATUS.txt\n' "$state" "$case_dir" "$case_dir"
+    exit "$code"
+}
+trap status EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+printf 'NOZZLES\nState: RUNNING\nCase: %s\n' "$case_dir" > RUN_STATUS.txt
+mkdir -p logs
+run_stage() {
+    stage=$1; shift
+    if [[ -f log.$stage ]]; then mv "log.$stage" "logs/log.$stage.$(date -u +%Y%m%dT%H%M%S).$$"; fi
+    printf '\n=== %s ===\nLog: %s/log.%s\n' "$stage" "$case_dir" "$stage"
+    "$@" 2>&1 | tee "log.$stage"
+}
+mesh_stamp=$(python3 - <<'PY'
+import hashlib
+from pathlib import Path
+h=hashlib.sha256()
+for name in ('system/blockMeshDict','system/topoSetDict'):
+    h.update(Path(name).read_bytes())
+print(h.hexdigest())
+PY
+)
+if [[ -d constant/polyMesh ]]; then
+    [[ -f .mesh-input.sha256 && $(cat .mesh-input.sha256) == "$mesh_stamp" ]] || {
+        printf '%s\n' 'Existing mesh differs from the dictionaries. Preserve this case and prepare a separate copy.' >&2; exit 2;
+    }
+else
+    [[ $mode != --resume ]] || { printf '%s\n' 'Cannot resume without a mesh.' >&2; exit 2; }
+    run_stage blockMesh blockMesh
+    run_stage topoSet topoSet
+    printf '%s\n' "$mesh_stamp" > .mesh-input.sha256
+fi
+run_stage checkMesh checkMesh -allGeometry -allTopology
+grep -q 'Mesh OK' log.checkMesh || { printf '%s\n' 'checkMesh did not report Mesh OK; do not solve.' >&2; exit 2; }
+run_stage meshAudit python3 "$root/scripts/audit_mesh.py" "$case_dir"
+if [[ $mode == --mesh-only ]]; then state=MESH_CHECKED_NOT_SOLVED; exit 0; fi
+if [[ $mode == --solve ]]; then run_stage setFields setFields; fi
+run_stage rhoCentralFoam rhoCentralFoam
+grep -Eq '^End[[:space:]]*$' log.rhoCentralFoam || { printf '%s\n' 'No normal solver End marker found.' >&2; exit 2; }
+state=SOLVER_FINISHED
+printf '\nParaView: %s/NOZZLES_%s.foam\nGraph command from the package root: ./Allgraphs %s\n' "$case_dir" "$name" "$name"

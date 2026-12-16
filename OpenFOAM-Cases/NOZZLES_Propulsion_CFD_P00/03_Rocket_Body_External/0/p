@@ -1,0 +1,39 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    location "0";
+    object p;
+}
+
+dimensions [0 2 -2 0 0 0 0];
+internalField uniform 0;
+boundaryField
+{
+    freestreamIn
+    {
+        type zeroGradient;
+    }
+    freestreamOut
+    {
+        type fixedValue;
+        value uniform 0;
+    }
+    lowerFarfield
+    {
+        type symmetryPlane;
+    }
+    upperFarfield
+    {
+        type symmetryPlane;
+    }
+    spanwise
+    {
+        type empty;
+    }
+    body
+    {
+        type zeroGradient;
+    }
+}

@@ -1,0 +1,82 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    location "system";
+    object blockMeshDict;
+}
+
+scale 1;
+vertices
+(
+    (0 -0.12 -0.001)
+    (0.4 -0.12 -0.001)
+    (0.4 -0.008 -0.001)
+    (0 -0.008 -0.001)
+    (0 -0.12 0.001)
+    (0.4 -0.12 0.001)
+    (0.4 -0.008 0.001)
+    (0 -0.008 0.001)
+    (0.4 0.008 -0.001)
+    (0 0.008 -0.001)
+    (0.4 0.008 0.001)
+    (0 0.008 0.001)
+    (0.4 0.12 -0.001)
+    (0 0.12 -0.001)
+    (0.4 0.12 0.001)
+    (0 0.12 0.001)
+);
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (140 40 1) simpleGrading (1 1 1)
+    hex (3 2 8 9 7 6 10 11) (140 12 1) simpleGrading (1 1 1)
+    hex (9 8 12 13 11 10 14 15) (140 40 1) simpleGrading (1 1 1)
+);
+edges ();
+boundary
+(
+    ambient
+    {
+        type patch;
+        faces
+        (
+            (0 4 7 3)
+            (0 1 5 4)
+            (9 11 15 13)
+            (13 15 14 12)
+        );
+    }
+    farOutlet
+    {
+        type patch;
+        faces
+        (
+            (1 2 6 5)
+            (2 8 10 6)
+            (8 12 14 10)
+        );
+    }
+    spanwise
+    {
+        type empty;
+        faces
+        (
+            (0 3 2 1)
+            (4 5 6 7)
+            (3 9 8 2)
+            (7 6 10 11)
+            (9 13 12 8)
+            (11 10 14 15)
+        );
+    }
+    jetIn
+    {
+        type patch;
+        faces
+        (
+            (3 7 11 9)
+        );
+    }
+);
+mergePatchPairs ();

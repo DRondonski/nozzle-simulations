@@ -1,0 +1,14 @@
+{
+  "prepared_date": "2026-11-23",
+  "static_tests_run": 18,
+  "static_tests_passed": 18,
+  "shell_launchers_syntax": "passed (bash -n only)",
+  "python_syntax": "passed",
+  "CAD_and_old_running_case": "read only; unchanged",
+  "OpenFOAM_commands_executed": [],
+  "actual_blockMesh_mesh": "NOT GENERATED",
+  "actual_checkMesh": "NOT RUN",
+  "solver_results": "NOT GENERATED",
+  "numerical_verification": "PENDING_OPERATOR_RUNS",
+  "previews": "Planned geometry and lattice only; not runtime mesh or CFD evidence"
+}

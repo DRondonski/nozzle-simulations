@@ -1,4 +1,17 @@
 {
+  "_notes": {
+    "# Purpose": "Conditional calculations for the historical chamber basis. Pressures are in absolute Pa, lengths in metres unless marked mm, areas in m^2 and mass flows in kg/s.",
+    "# Inputs": "The confirmed and assumptions objects contain the provisional vehicle and gas inputs. LOX_RP1_mass_ratio means oxidizer mass divided by fuel mass. This basis interprets nominal_chamber_pressure_Pa as a gas-side injector-face pressure.",
+    "# Equations": [
+      "F_total = initial_TWR * liftoff_mass_kg * g0. nominal_main_nozzle_flow_kg_s = F_total / (engine_count * sea_level_Isp_s * g0), where g0 = 9.80665 m/s^2.",
+      "RP1_flow = main_nozzle_flow / (1 + O/F). LOX_flow = main_nozzle_flow - RP1_flow.",
+      "Pinf_Pa = nominal_chamber_pressure_Pa / finite_area_Pinj_Pinf. cstar_delivered = cstar_m_s * delivered_cstar_factor.",
+      "At = throat_area_m2 = main_nozzle_flow * cstar_delivered / Pinf_Pa. Ac = chamber_area_m2 = contraction_ratio * At. Diameters in mm = 2000 * sqrt(A/pi).",
+      "Vc = Lstar_m * At. Convert m^3 to litres with a factor of 1000. Lconv = (Rc - Rt) / tan(half_angle), using radians in tan.",
+      "Vconv = pi * Lconv * (Rc^2 + Rc*Rt + Rt^2) / 3. Lcyl = (Vc - Vconv) / Ac. Lface-to-throat = Lcyl + Lconv before contour blending. Multiply lengths in m by 1000 for mm.",
+      "full_flow_inventory_duration_s = propellant_mass_kg / (engine_count * nominal_main_nozzle_flow_kg_s). The trajectory report averages a varying throttle history."
+    ]
+  },
   "organization": "NOZZLES",
   "status": "FFSC selected; legacy conditional internal geometry estimates pending coupled cycle states; not manufacturing dimensions",
   "date": "2026-09-16",

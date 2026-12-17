@@ -1,4 +1,14 @@
 {
+  "_notes": {
+    "# Purpose": "Stored NASA CEA infinite-area-chamber equilibrium results and the constant-property approximation used by P01 CFD. See cea_loxfuel.py for extraction and conversions.",
+    "# Inputs": "reactants values are feed temperatures in K. O_F_mass is oxidizer mass divided by fuel mass. Each point stores absolute inlet total and ambient pressures in Pa and ambient temperature in K; mixture_sweep_sea_level_Isp_s maps O/F to ideal Isp in s for each exit geometry.",
+    "# Equations": [
+      "Reactant mass fractions = [O/F, 1] / (1 + O/F). In each point mdot_ideal = inlet_total_Pa * throat_m2 / cstar_m_s.",
+      "exit_area_m2 = expansion_ratio * throat_m2. Isp_ambient = Isp_vac - ambient_Pa * exit_area_m2 / (mdot_ideal * g0). F_ideal = mdot_ideal * g0 * Isp_ambient with g0 = 9.80665 m/s^2.",
+      "For the CFD surrogate: T0_K = chamber T, R = 8314.46261815324 / throat molecular weight, gamma = Cp / (Cp - R). Cp, molWeight, mu and Pr come from the throat station."
+    ],
+    "# Units": "Station p_Pa is absolute static pressure, T_K static temperature, Mach dimensionless, molecular weight kg/kmol, Cp and Cv J/(kg K), viscosity Pa s and frozen_Pr dimensionless. The CEA equilibrium isentropic exponent is separate from the surrogate gamma."
+  },
   "CEA_version": "3.3.4",
   "model": "infinite area chamber, equilibrium expansion",
   "reactants": {

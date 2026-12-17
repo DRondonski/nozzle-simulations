@@ -1,3 +1,6 @@
+// Cell limits are counts. Refinement levels split a cell in three directions, giving up to 8 children at each level and halving the local cell width.
+// locationInMesh must be a point in the flow region in mesh coordinates. Feature and quality angles are in degrees.
+// nCellsBetweenLevels controls the refinement transition. Snapping tolerances are relative to local edge size; iteration settings are counts.
 FoamFile
 {
     version 2.0;

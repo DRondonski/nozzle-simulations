@@ -1,0 +1,6 @@
+# Purpose
+# Trained network ensemble state for Automation/network.py. metadata identifies targets, member count and training dataset fingerprint.
+#
+# Equations
+# x_scaled = (x-center_x)/scale_x. p{member}_{index} arrays are alternating weights and biases for two tanh layers and one linear layer.
+# prediction = mean(member outputs)*scale_y + center_y. spread = std(member outputs)*scale_y. interval_half_width = calibration * sqrt(spread^2 + floor^2).

@@ -1,3 +1,5 @@
+// tolerance is the absolute residual target for a configured linear solve; relTol is its target fraction of the initial residual. A zero relTol disables the relative threshold.
+// Iteration and correction settings are counts. Where present, relaxation factors are dimensionless weights on the update.
 // NOZZLES | P01 | OpenCFD OpenFOAM v2412
 FoamFile
 {

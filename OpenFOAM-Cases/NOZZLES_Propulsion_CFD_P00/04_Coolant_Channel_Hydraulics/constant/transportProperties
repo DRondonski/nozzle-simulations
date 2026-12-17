@@ -1,3 +1,5 @@
+// OpenFOAM dimension vectors order the exponents as [mass length time temperature amount current luminous intensity].
+// nu is kinematic viscosity in m^2/s and equals dynamic viscosity divided by density. Read the dimension vector for each entry.
 FoamFile
 {
     version 2.0;

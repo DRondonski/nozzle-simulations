@@ -1,4 +1,12 @@
 {
+  "_notes": {
+    "# Purpose": "P02 axisymmetric geometry, operating point, discretization and monitoring settings. Count and angle checks are calculated from the block topology before runtime meshing.",
+    "# Equations": [
+      "expected_cells = sum(axial_cells * radial_cells * circumferential_cells) over macro blocks; this wedge uses one circumferential cell.",
+      "full_nozzle_projection_scale = 2*pi / sin(wedge_angle_degrees * pi/180), using the projected wedge section area in report.py."
+    ],
+    "# Fields": "macro_blocks counts the structured blocks; macro_connectivity records connectivity checks; circumferential_cells is the number of cells through the angle. runtime_mesh_check records the status of the actual mesher check."
+  },
   "expected_cells": 14580,
   "macro_blocks": 10,
   "macro_connectivity": "closed and conformal",

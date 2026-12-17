@@ -1,4 +1,27 @@
 {
+  "_notes": {
+    "# Purpose": "Comparison of saved P01 bell CFD at the near-lip cut with a matched constant-gas ideal estimate and the stored NASA CEA equilibrium estimate. saved_times_s lists the available snapshot times.",
+    "# Thrust and flow": [
+      "For each element of the sampled cut: rho in kg/m^3, axial velocity Uz in m/s, dA in m^2, static p and ambient p_a in Pa.",
+      "near_lip_net_mdot_kg_s = sum(rho * Uz * dA). backflow_area_fraction = sum(dA where Uz < 0) / sum(dA).",
+      "axial_momentum_N = sum(rho * Uz^2 * dA). ambient_referenced_pressure_N = sum((p - p_a) * dA). gross_axial_thrust_N = axial_momentum_N + ambient_referenced_pressure_N.",
+      "inlet_net_mdot_kg_s is the sign-reversed outward inlet mass flux. relative_mass_imbalance = (near_lip_net_mdot - inlet_net_mdot) / inlet_net_mdot, expressed as a fraction.",
+      "gross_Isp_using_inlet_mdot_s = gross_axial_thrust_N / (9.80665 m/s^2 * inlet_net_mdot). A missing or nonpositive inlet flow leaves these two derived columns blank."
+    ],
+    "# Flow diagnostics": [
+      "Mach = |U| / sqrt(gamma * R * T), with R = 8314.46261815324 / molWeight. Section area means = sum(value*dA)/sum(dA). Supersonic area fraction = sum(dA where Mach > 1)/sum(dA).",
+      "near_exit_pressure_over_ambient = near_exit_p_area_mean_Pa / ambient_Pa. This compares the section static pressure with the imposed background.",
+      "stored_gas_kg = sum(rho * cellVolume) in the nozzle passage. storage_rate_kg_s is its sampled time derivative. near_exit_plus_storage_kg_s = near_lip_net_mdot_kg_s + storage_rate_kg_s.",
+      "sampled_mass_balance_defect_pct = 100 * (storage_rate + near_lip_net_mdot - inlet_net_mdot) / abs(inlet_net_mdot). This measures the residual of the sampled passage mass balance."
+    ],
+    "# Ideal reference equations": [
+      "A/At = ((2/(gamma+1)) * (1 + (gamma-1)*M^2/2))^((gamma+1)/(2*(gamma-1))) / M. Use the supersonic branch at the reference exit area.",
+      "T/T0 = 1 / (1 + (gamma-1)*M^2/2), p/P0 = (T/T0)^(gamma/(gamma-1)), and U = M*sqrt(gamma*R*T).",
+      "Ideal choked mdot = At * P0 * sqrt(gamma/(R*T0)) * (2/(gamma+1))^((gamma+1)/(2*(gamma-1))). In the one-dimensional ideal estimate F = mdot*U + (p - ambient)*A.",
+      "Cf = F / (P0 * At). thrust_below_*_pct = 100 * (1 - CFD_gross_thrust / reference_thrust). near_lip_area_ratio is the sampled cut area divided by the reference throat area."
+    ],
+    "# Interpretation": "The comparison includes gas-model, section and discretization differences. The CEA values and the matched-gas model are ideal reference calculations; neither is a measured force."
+  },
   "saved_times_s": [
     0.002,
     0.004,

@@ -1,0 +1,8 @@
+# Purpose
+# NumPy archive used by Automation/data.py and iterate.py. The analytical dataset holds initial evaluations; the training history includes evaluations added by iteration.
+#
+# Arrays
+# designs columns are [Ae/At, length fraction of 15-degree cone, exit angle in deg]. labels columns are [mean_cf, min_cf]. groups identifies each geometry. train, validation and test arrays contain geometry IDs assigned to each split.
+#
+# Equation
+# Cf = F / (Pc * At). mean_cf = sum(weight_i * Cf_i); min_cf = min(Cf_i). See the iteration.json notes for the scoring equation and Automation/study.py for phase weights.

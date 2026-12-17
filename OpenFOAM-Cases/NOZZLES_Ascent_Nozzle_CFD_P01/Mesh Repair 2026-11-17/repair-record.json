@@ -1,4 +1,8 @@
 {
+  "_notes": {
+    "# Purpose": "Saved offline mesh repair audit for the P01 bell. source_cells and cells count before and after. split_original_cells lists original cell IDs. node_moves lists mesh node IDs and their before/after XYZ coordinates in m.",
+    "# Fields": "determinant is the dimensionless cell shape check summarized by percentiles. cells_below_0_001 counts cells below that screening threshold. incident_cells identifies the number of neighbouring cells used to check each repair. checks stores the subsequent mesh statistics; hashes identify exact mesh files."
+  },
   "source_cells": 1155326,
   "cells": 1156082,
   "split_original_cells": [

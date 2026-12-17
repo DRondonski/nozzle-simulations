@@ -1,3 +1,6 @@
+// molWeight is kg/kmol. Values for Cp, Hf, mu and Pr, when present, are respectively J/(kg K), J/kg, Pa s and dimensionless.
+// For perfectGas: R = 8314.46261815324/molWeight and rho = p/(R*T) with absolute pressure in Pa and T in K.
+// With constant Cp, Cv = Cp-R and gamma = Cp/Cv. Pr = mu*Cp/k when using a constant-Pr transport model.
 // NOZZLES | Axisymmetric verification P02 | OpenCFD v2412
 FoamFile { version 2.0; format ascii; class dictionary; object thermophysicalProperties; }
 

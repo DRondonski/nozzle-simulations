@@ -1,4 +1,8 @@
 {
+  "_notes": {
+    "# Purpose": "Input status and provisional setup assumptions. null denotes an unfilled input. The pressure basis states the reference location and distinguishes inlet total pressure from ambient pressure.",
+    "# Equation": "O/F = mass_flow_LOX / mass_flow_RP1. The stored 2.72 ratio is the P01 screening input. See cea-lox-rp1.json for CEA result equations and units."
+  },
   "organization": "NOZZLES",
   "status": "CEA-derived screening inputs; provisional engine and trajectory assumptions",
   "confirmed_propellants": {

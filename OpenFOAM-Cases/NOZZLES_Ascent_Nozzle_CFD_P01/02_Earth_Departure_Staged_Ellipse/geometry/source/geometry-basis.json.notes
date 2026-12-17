@@ -1,0 +1,10 @@
+# Purpose
+# Geometry and domain measurements exported from CAD for the CFD setup and report cuts. Distances and z stations are in m with flow toward +Z; areas are m^2 and volumes are m^3.
+#
+# Equations
+# mesh_length_m = STEP_length_mm / 1000. exit_to_throat = exit_area_m2 / throat_area_m2.
+# inlet_z_m, throat_z_m and lip_z_m mark the inlet plane, minimum passage section and physical exit. upstream_box_plane_z_m is the ambient box inlet plane.
+# plume_half_width_m specifies lateral extent; downstream_distance_m gives the domain length after the lip. Gas volume is the flow region; nozzle solid volume is excluded.
+#
+# Provenance
+# native_sha256 identifies the source model; it is a file fingerprint. Areas come from CAD section measurements, including noncircular sections.

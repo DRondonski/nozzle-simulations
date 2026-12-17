@@ -1,3 +1,5 @@
+// Coordinates are converted to metres by the scale entry. The three integers after the block's vertex list are local cell counts.
+// The block contributes nx*ny*nz cells. Grading is a ratio of end cell width to start cell width; 1 is uniform.
 FoamFile
 {
     version 2.0;

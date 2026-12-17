@@ -1,3 +1,6 @@
+// vertices are points in the source coordinate system; convertToMeters or scale converts coordinates to m when specified.
+// The three integers after a hex vertex list are cell counts along the local block axes; total cells = sum(nx*ny*nz).
+// For simpleGrading each factor is the ratio of last to first cell width along that local direction; 1 gives uniform spacing.
 // NOZZLES | CAD-derived axisymmetric block mesh | OpenCFD v2412
 FoamFile { version 2.0; format ascii; class dictionary; object blockMeshDict; }
 mergeType points;

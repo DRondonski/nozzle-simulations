@@ -1,0 +1,8 @@
+# Purpose
+# NASA Glenn CDV analytic reference for the supersonic-exit benchmark. Source: https://www.grc.nasa.gov/WWW/wind/valid/cdv/cdv.html
+#
+# Fields
+# Each data row gives axial location in inches and either Mach (dimensionless) or absolute static pressure in psi as stated in the header.
+#
+# Equations
+# For pressure comparison, x_m = 0.0254*x_in and p/P0 = (p_psi*6894.757293168)/P0_Pa. Mach = speed/local speed of sound. report.py interpolates the reference to the CFD stations.

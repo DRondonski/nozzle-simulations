@@ -1,0 +1,8 @@
+# Initial and boundary fields
+# internalField initializes the interior. boundaryField assigns a rule at each mesh patch.
+# uniform provides a shared starting value or prescribed value, depending on the patch type.
+# A zeroGradient patch sets the normal derivative to zero. A wedge patch enforces the sector symmetry.
+# OpenFOAM's dimension vector gives powers of [kg m s K mol A cd].
+#
+# U = velocity (m/s); components are in mesh X, Y, Z order.
+# p = pressure; [1 -1 -2 0 0 0 0] is Pa and [0 2 -2 0 0 0 0] is p/rho in m^2/s^2.

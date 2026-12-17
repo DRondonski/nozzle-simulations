@@ -1,4 +1,13 @@
 {
+  "_notes": {
+    "# Purpose": "Held-out error and ensemble training metrics from Automation/network.py. train_rows, validation_rows and test_rows count samples in the split assigned by geometry group.",
+    "# Equations": [
+      "error = predicted ensemble mean - reference label. test_rmse = sqrt(mean(error^2)); test_mae = mean(abs(error)), computed separately for each label.",
+      "test_interval_coverage = mean(abs(error) <= reported interval half-width). It is a fraction between 0 and 1.",
+      "validation_scaled_mse is mean squared error in the standardized training target space. best_epoch is the retained checkpoint epoch and epochs_run counts training epochs."
+    ],
+    "# Targets": "For analytical checkpoints the metric arrays follow [mean_cf, min_cf]. See checkpoint metadata for the exact targets and dataset fingerprint."
+  },
   "train_rows": 904,
   "validation_rows": 115,
   "test_rows": 116,

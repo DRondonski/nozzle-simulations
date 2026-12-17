@@ -1,4 +1,7 @@
 {
+  "_notes": {
+    "# Purpose": "Required inputs before selecting and configuring the physical model. A null is a missing input. Keep dimensions and operating measurements traceable to their sources."
+  },
   "status": "blocked_pending_physical_inputs",
   "candidate_gas_solver": "reactingFoam",
   "required": {

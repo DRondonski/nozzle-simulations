@@ -1,4 +1,14 @@
 {
+  "_notes": {
+    "# Purpose": "Status and proposed verification thresholds for P02, calculated by scripts/compare.py when the required reports exist. NOT_READY fields identify missing evidence.",
+    "# Equations": [
+      "NASA Mach normalized RMSE (%) = 100 * sqrt(mean((M_CFD-M_ref)^2)) / max(M_ref). Pressure-ratio RMSE = sqrt(mean((p_CFD/P0-p_ref/P0)^2)). Interpolate the reference onto CFD sample stations.",
+      "For coarse, medium and fine results a,b,c: r = sqrt(N_medium/N_coarse) for this meridional grid, medium-to-fine percent change = 100*abs(c-b)/abs(c).",
+      "For a sufficiently resolved monotonic sequence with equal refinement ratio: observed order p = log(abs((a-b)/(b-c)))/log(r), extrapolated value = c+(c-b)/(r^p-1), fine-grid GCI (%) = 125*abs((c-b)/c)/(r^p-1).",
+      "Variant change (%) = 100*(variant/bell-medium-1). Sampled mass defect (%) = 100*(dM/dt + exit_mdot - inlet_mdot)/inlet_mdot using native face fluxes."
+    ],
+    "# Thresholds": "Percent suffixes are numeric percentages. The pressure RMSE limit 0.02 means 0.02 of inlet stagnation pressure. These thresholds screen numerical evidence."
+  },
   "status": "VERIFICATION EVIDENCE ONLY; no automatic engine-validation declaration",
   "proposed_screening_targets": {
     "NASA_Mach_normalized_RMSE_pct": 3,

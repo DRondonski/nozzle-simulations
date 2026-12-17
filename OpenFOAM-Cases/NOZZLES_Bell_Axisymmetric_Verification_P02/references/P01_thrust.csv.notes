@@ -1,0 +1,12 @@
+# Purpose
+# Saved P01 gross axial thrust estimate from report_thrust.py at the near-lip cut. time_s is solver time, point names the operating point, section_z_m is the cut coordinate and section_area_m2 is its sampled area.
+#
+# Equations
+# For each element of the sampled cut: rho in kg/m^3, axial velocity Uz in m/s, dA in m^2, static p and ambient p_a in Pa.
+# near_lip_net_mdot_kg_s = sum(rho * Uz * dA). backflow_area_fraction = sum(dA where Uz < 0) / sum(dA).
+# axial_momentum_N = sum(rho * Uz^2 * dA). ambient_referenced_pressure_N = sum((p - p_a) * dA). gross_axial_thrust_N = axial_momentum_N + ambient_referenced_pressure_N.
+# inlet_net_mdot_kg_s is the sign-reversed outward inlet mass flux. relative_mass_imbalance = (near_lip_net_mdot - inlet_net_mdot) / inlet_net_mdot, expressed as a fraction.
+# gross_Isp_using_inlet_mdot_s = gross_axial_thrust_N / (9.80665 m/s^2 * inlet_net_mdot). A missing or nonpositive inlet flow leaves these two derived columns blank.
+#
+# Scope
+# Section-based numerical estimate. The flow mismatch here excludes unsteady storage and the force excludes vehicle drag and installation loads.

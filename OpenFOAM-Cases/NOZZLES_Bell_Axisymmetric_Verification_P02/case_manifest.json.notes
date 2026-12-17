@@ -1,0 +1,15 @@
+# Purpose
+# P02 axisymmetric geometry, operating point, discretization and monitoring settings. Count and angle checks are calculated from the block topology before runtime meshing.
+#
+# Geometry
+# The +Z stations and radii are in m. nominal areas are full nozzle sections: A = pi * radius^2. exit_to_throat = nominal_exit_area_m2 / nominal_throat_area_m2. The thrust cut is near the lip.
+#
+# Equations
+# expected_cells = sum(axial_cells * radial_cells * circumferential_cells) over macro blocks; this wedge uses one circumferential cell.
+# full_nozzle_projection_scale = 2*pi / sin(wedge_angle_degrees * pi/180), using the projected wedge section area in report.py.
+#
+# Operating point
+# p0_Pa and T0_K are inlet stagnation conditions. ambient_Pa and ambient_K are static outer conditions. Pressures are absolute. gamma and Pr are dimensionless, molWeight is kg/kmol, Cp is J/(kg K) and mu is Pa s.
+#
+# Run settings
+# order is the chosen spatial reconstruction order, maxCo is a dimensionless Courant ceiling, endTime_s and writeInterval_s are solver time and output interval in s. family and level identify the geometry and mesh tier.

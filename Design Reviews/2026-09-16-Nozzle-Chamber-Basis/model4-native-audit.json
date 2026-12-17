@@ -1,4 +1,12 @@
 {
+  "_notes": {
+    "# Purpose": "Section measurements from the archived native CAD solid. axial_samples_mm_m2 rows are axial y position in mm and cut area in m^2. Negative y points downstream.",
+    "# Equations": [
+      "The measured throat is the refined minimum of axial cut area. area_at_intended_sketch_yMinus1000_m2 is a cut at the nominal sketch station.",
+      "throat_equiv_d_mm = 2000 * sqrt(throat_area_m2 / pi). contraction_ratio = chamber_area_m2 / throat_area_m2. expansion_ratio = exit_area_m2 / throat_area_m2.",
+      "Lstar_to_actual_throat_m = chamber_volume_to_actual_throat_m3 / throat_area_m2. The volume stops at the measured minimum."
+    ]
+  },
   "source": "/Users/davidb.rondon/Company-Files-NOZZLES/Rocket Nozzle Tests/LRN-Model-4.FCStd",
   "method": "FreeCAD native BRep; interior axial scan plus local minimum refinement; planar exit face area",
   "valid": true,

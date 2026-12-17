@@ -1,4 +1,7 @@
 {
+  "_notes": {
+    "# Purpose": "Planned verification of the benchmark, grid spacing, wedge angle and time step, with physical validation requiring independent measurements. See comparison/comparison.json for metric equations and screening thresholds."
+  },
   "status": "PENDING_OPERATOR_RUNS",
   "solver": "rhoCentralFoam",
   "OpenFOAM_version": "OpenCFD v2412",

@@ -1,0 +1,5 @@
+# Purpose
+# Sampled P01 centreline profile. z_m is the axial coordinate; valid indicates a successful sample. p_Pa and T_K are static pressure and temperature.
+#
+# Equation
+# speed_m_s = |U|. Mach = speed_m_s / sqrt(gamma * R * T_K), using the CFD surrogate gas.

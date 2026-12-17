@@ -1,4 +1,18 @@
 {
+  "_notes": {
+    "# Purpose": "Historical Earth-ascent study. The keys 0.5 and 0.25 are the nominal integration time steps in seconds. Both records report conditions at the same commanded engine cutoff, about 330.152 s, for a provisional 200 km orbit target. This comparison measures timestep sensitivity for that model.",
+    "# Inputs": "Liftoff mass m0 = 3,500,000 kg, carried propellant m_prop = 3,310,000 kg, mass floor m_min = m0 - m_prop = 190,000 kg, engine count N = 20. See design-basis.json. These are historical assumptions.",
+    "# Equations": [
+      "altitude_m = |r| - R_E, where r is the Earth-centered position and R_E is the model Earth radius.",
+      "radial_velocity_m_s = v dot r_hat, positive outward. tangential_velocity_m_s = |v - radial_velocity_m_s * r_hat|. r_hat = r / |r|.",
+      "circular_velocity_m_s = sqrt(mu_E / |r|), the circular-orbit reference at the cutoff radius. mu_E is Earth's gravitational parameter. Compare velocity components with this reference to interpret the cutoff state.",
+      "propellant_burned_kg = m0 - cutoff_mass_kg. propellant_remaining_above_minimum_kg = cutoff_mass_kg - m_min.",
+      "average_flow_per_engine_kg_s = propellant_burned_kg / (N * burn_time_s). At the 0.5 s step this is 3,269,706.6117 kg / (20 * 330.15228 s) = 495.18159 kg/s per engine.",
+      "max_q_Pa = max(0.5 * rho_air * |v_rel_air|^2) over ascent. max_aoa_deg is the maximum angle of attack between the vehicle axis and the air-relative velocity direction."
+    ],
+    "# Other fields": "burn_time_s is elapsed firing time at cutoff. cutoff_mass_kg includes the unspent load. impacted flags a surface impact in the calculation. minimum_throttle_fraction is the smallest throttle command divided by full throttle, so 0.1635 means 16.35%.",
+    "# Provenance": "The September chamber review records the assumptions and reproduced outputs. The trajectory integrator and exact guidance and atmosphere implementation are unavailable in this repository. The time-step comparison alone does not validate orbital insertion or powered flight."
+  },
   "0.5": {
     "altitude_m": 203262.96439798456,
     "radial_velocity_m_s": 15.170415976186145,

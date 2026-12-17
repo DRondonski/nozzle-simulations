@@ -1,0 +1,8 @@
+# Purpose
+# Saved P01 flow diagnostics from flow_diagnostics.py. Min/max fields are cell extrema; invalid cell fields count nonfinite or nonpositive values. rho is kg/m^3, absolute p is Pa, T is K and speeds are m/s.
+#
+# Equations
+# Mach = |U| / sqrt(gamma * R * T), with R = 8314.46261815324 / molWeight. Section area means = sum(value*dA)/sum(dA). Supersonic area fraction = sum(dA where Mach > 1)/sum(dA).
+# near_exit_pressure_over_ambient = near_exit_p_area_mean_Pa / ambient_Pa. This compares the section static pressure with the imposed background.
+# stored_gas_kg = sum(rho * cellVolume) in the nozzle passage. storage_rate_kg_s is its sampled time derivative. near_exit_plus_storage_kg_s = near_lip_net_mdot_kg_s + storage_rate_kg_s.
+# sampled_mass_balance_defect_pct = 100 * (storage_rate + near_lip_net_mdot - inlet_net_mdot) / abs(inlet_net_mdot). This measures the residual of the sampled passage mass balance.

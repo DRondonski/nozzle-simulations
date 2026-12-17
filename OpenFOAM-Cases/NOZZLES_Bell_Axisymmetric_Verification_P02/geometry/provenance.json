@@ -1,4 +1,9 @@
 {
+  "_notes": {
+    "# Purpose": "Links the axisymmetric meridian to the supplied CAD and STEP files. source_hashes and CAD_sha256 are file fingerprints.",
+    "# Fields": "native_parameters are CAD spreadsheet cells B3 through B9. The radius, wall and inlet length values are mm; B4 is Ae/At, B5 is length divided by the reference cone length, B6 is degrees and B9 is inlet radius divided by throat radius. The color strings are spreadsheet formatting.",
+    "# Equation": "z_m = z_mm/1000 and r_m = r_mm/1000 for the meridian export. A circular section has A = pi*r_m^2."
+  },
   "CAD_source": "/Users/davidb.rondon/OpenFOAMv2412/Rocket-Nozzle-Tests/Design Reviews/2026-11-12-Neural-Nozzle-Iteration/Models/NOZZLES Earth Departure.FCStd",
   "CAD_sha256": "d05dca259b847b91e5132a3e2d0fb780864b4608e79b78997d8908d1a05f108f",
   "geometry_unchanged": true,

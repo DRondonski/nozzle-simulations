@@ -1,4 +1,8 @@
 {
+  "_notes": {
+    "# Purpose": "FreeCAD rebuild measurements. Throat and exit diameters and bell length are in mm. volume_mm3 is solid volume in mm^3. topology counts or flags describe the model and sha256 fingerprints the output file.",
+    "# Equation": "For a circular section, A_mm2 = pi*(diameter_mm/2)^2. The nozzle area ratio is (exit_diameter_mm/throat_diameter_mm)^2."
+  },
   "exit_diameter_mm": 911.6320700704863,
   "throat_diameter_mm": 170.0,
   "bell_length_mm": 774.9863984871503,

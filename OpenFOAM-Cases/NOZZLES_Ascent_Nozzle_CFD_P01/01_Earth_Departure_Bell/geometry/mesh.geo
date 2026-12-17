@@ -1,3 +1,7 @@
+// All mesh distances are in m. inletZ and lipZ come from CAD; outletZ is the lip plus the downstream buffer.
+// Box coordinates specify corner and side lengths, so z length = outletZ - inletZ. eps is a bounding-box classification tolerance in m.
+// MeshSizeMin/Max bound the target cell size. Size fields prescribe the finer passage, throat or plume regions; VIn/VOut are sizes in m and Thickness is a transition distance in m.
+// Physical IDs group CFD regions and faces. Algorithm numbers select Gmsh methods; ElementOrder is the interpolation order and MshFileVersion selects the mesh format.
 inletZ = -0.1457610319;
 lipZ = 0.72339111680878;
 outletZ = lipZ + 12;

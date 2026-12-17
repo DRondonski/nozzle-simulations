@@ -1,4 +1,7 @@
 {
+  "_notes": {
+    "# Purpose": "Snapshot of the checks completed during preparation. Test counts are counts of static checks and shell or Python checks. The runtime and solver fields separately record which results were available."
+  },
   "prepared_date": "2026-11-23",
   "static_tests_run": 18,
   "static_tests_passed": 18,

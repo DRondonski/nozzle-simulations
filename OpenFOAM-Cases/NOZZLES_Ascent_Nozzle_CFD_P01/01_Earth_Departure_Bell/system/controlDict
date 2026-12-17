@@ -1,3 +1,6 @@
+// startTime, endTime, deltaT and maxDeltaT are in seconds. With adaptive stepping, maxCo is the dimensionless Courant limit.
+// writeInterval is in seconds for runTime or adjustableRunTime, and in steps for timeStep. purgeWrite=0 retains all written times.
+// Function objects can have their own sampling intervals. Time precision controls output path formatting.
 // NOZZLES | P01 | OpenCFD OpenFOAM v2412
 FoamFile
 {

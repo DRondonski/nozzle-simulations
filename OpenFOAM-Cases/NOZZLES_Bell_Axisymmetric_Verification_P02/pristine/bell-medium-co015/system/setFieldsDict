@@ -1,3 +1,5 @@
+// Region corner coordinates are mesh coordinates in m. defaultFieldValues applies throughout the mesh before region overrides.
+// Assigned fields establish the initial state. A value sourced from operatingPoint inherits that entry's units.
 // NOZZLES | Axisymmetric verification P02 | OpenCFD v2412
 FoamFile { version 2.0; format ascii; class dictionary; object setFieldsDict; }
 

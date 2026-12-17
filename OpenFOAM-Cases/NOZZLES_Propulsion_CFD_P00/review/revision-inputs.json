@@ -1,4 +1,8 @@
 {
+  "_notes": {
+    "# Purpose": "Input status and provisional setup assumptions. null denotes an unfilled input. The pressure basis states the reference location and distinguishes inlet total pressure from ambient pressure.",
+    "# Fields": "Physical inputs use the units indicated in the field names. Mach = speed/speed of sound and Re = density*speed*length/dynamic viscosity; alpha and beta are incidence angles."
+  },
   "status": "preliminary_no_design_inputs",
   "nozzle": {
     "cad_file": null,

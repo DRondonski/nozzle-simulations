@@ -1,4 +1,14 @@
 {
+  "_notes": {
+    "# Purpose": "Static mesh and patch diagnostics. Cell and face fields ending in counts describe discretization, not flow. sha256 fields are fingerprints of the audited mesh files.",
+    "# Quantities": [
+      "patch_counts counts faces by boundary and patch_areas_m2 sums their areas. Lip interface faces are internal faces connecting passage and plume. Cut areas are sampled planes used to compare the mesh with CAD.",
+      "Cell volume fields are m^3; total volume = sum(cell volumes). mean_ratio_quality summarizes tetrahedron shape quality, with 1 corresponding to a regular tetrahedron. Determinant, skewness, interpolation weight, neighbour volume ratio and openness are dimensionless mesh quality measures.",
+      "Internal-face nonorthogonality is the angle between the face normal and the line joining adjacent cell centres. Threshold counts mark faces above the specified angle in degrees. throat_zone_edge_median_mm is local edge length, in mm.",
+      "p01 and p95 are the 1st and 95th percentiles. Threshold fields count values that cross the printed limit. connected_fluid_regions counts disconnected fluid components."
+    ],
+    "# Scope": "These geometry and topology checks precede physics validation. See method and native_OpenFOAM_check for which checks were performed on the saved mesh."
+  },
   "sha256": "04b9575732d8c4e83daf16796432ef2256f09100162131aee88501b13fe15eec",
   "nozzle_passage_cells": 112187,
   "nozzle_lip_internal_faces": 3089,

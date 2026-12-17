@@ -1,0 +1,5 @@
+# Purpose
+# CAD meridian samples for the axisymmetric wedge. Each row gives the axial station, gas passage radius and nozzle outer radius in metres.
+#
+# Equations
+# A_flow = pi * gas_radius_m^2. wall_radial_thickness = outer_envelope_radius_m - gas_radius_m at that z. See geometry/provenance.json for the native curve source.

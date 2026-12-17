@@ -1,0 +1,8 @@
+# Purpose
+# Evidence CSV schema consumed by Automation/data.py. The evidence template contains column headings for data entry. Rows in the synthetic example are generated demonstration data.
+#
+# Fields
+# campaign identifies the data batch; geometry_id identifies the nozzle; source gives the evidence type. throat_mm is throat diameter in mm. expansion_ratio = Ae/At, length_fraction is relative to the 15-degree cone, and exit_angle_deg is in degrees.
+#
+# Equations
+# pc_pa and ambient_pa are absolute pressures, gamma is dimensionless. thrust_n is N, mass_flow_kg_s is kg/s and thrust_sigma_n is uncertainty in N. At = pi*(throat_mm/2000)^2, Cf = thrust_n/(pc_pa*At), Isp = thrust_n/(9.80665*mass_flow_kg_s), and sigma_Cf = thrust_sigma_n/(pc_pa*At).

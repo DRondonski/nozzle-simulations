@@ -1,3 +1,5 @@
+// This dictionary selects cells or faces for sampling and conservation monitors. Box endpoints and plane points use mesh coordinates in metres.
+// The third coordinate is the axial z location. Direction vectors define orientation.
 // NOZZLES | Axisymmetric verification P02 | OpenCFD v2412
 FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
 

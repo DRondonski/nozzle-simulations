@@ -1,4 +1,14 @@
 {
+  "_notes": {
+    "# Purpose": "Saved analytical or evidence-labelled nozzle search. Predictive metrics track the evaluator the network learned; scores summarize the screening objective.",
+    "# Inputs": "Each design vector is [exit area / throat area, length fraction of a 15-degree cone, exit wall angle in degrees]. study.py defines each phase's throat radius, operating conditions, weights and feasibility limits.",
+    "# Equations": [
+      "R_exit = R_throat * sqrt(area_ratio). Bell length = length_fraction * (R_exit - R_throat) / tan(15 degrees).",
+      "For each operating point Cf = F / (Pc * At) = Cf_momentum + area_ratio * (Pe/Pc - P_ambient/Pc), with Pe/Pc from the ideal area-Mach relation. mean_cf is the weighted mean over conditions; min_cf is the worst point.",
+      "Analytical score = wt * mean_cf + ww * min_cf - wc * compactness. The compactness proxy combines normalized exit radius and a surface integral from the sampled curve. External-evidence scoring, when present, uses the lower predicted Cf in iterate.py."
+    ],
+    "# Fields": "accepted flags an improved incumbent. new_evaluations counts evaluator calls added to the training set. random_control is a blind-search comparison. Feasibility checks contour monotonicity, wall angle and the nonvacuum exit-to-ambient pressure screen. The observed Pareto frontier contains nondominated evaluated points."
+  },
   "start": {
     "design": [
       45.0,
